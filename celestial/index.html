@@ -1,8 +1,18 @@
-<!doctype html><html><head><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.tcard.live{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+<!doctype html>
+<!--
+Made by: Claude
+Model: Claude Sonnet 5.5
+Version: 0.1.4
+Created: 2026-11-25 19:49 UTC (updated 2026-11-25 20:50 UTC)
+About: Celestial Archive Live (public build: no personal chart text, nobody's birth data built in; visitors enter their own). Rainbow Sun colour star in the footer, art-only tarot cards from cards-art/, and a visible explanation above each system in Cosmic Paperwork.
+Prompt: (0.1.4) Colour picker pop-up gets a black background (central picker 0.1.4); make the Sól rune stone match the others. (Live build) Same as Celestial Archive but reset, with no personal data. (0.1.3) Put the inscribed rune stones back (stone/runes/). (0.1.2) Make the Ebb and Flow month lines run through the whole month. (0.1.1) Copy the test content over Celestial Archive; in Ebb and Flow remove the purple "today" line and give the real today a white border; show version number and timestamp.
+Changelog: 0.1.4 Colour picker 0.1.4: pop-up has a black background with rounded corners and white text. Added the inscribed Sól stone (stone/runes/sól.png), so all 24 runes are inscribed. 0.1.3 Live build: removed the hard-coded personal chart paragraphs and the built-in personal day-pillar defaults; system explanations are shown openly. 0.1.3 Rune stones show the inscribed images from stone/runes/ again (they had been replaced by a plain stone with a typed glyph). 0.1.2 Ebb and Flow 1-month view: lines now run the whole way to the last day. 0.1.1 removed Ebb and Flow today line, white border on today's bar, visible version and timestamp. 0.1.0 Rainbow Sun, cards-art, system explanations.
+-->
+<html><head><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.tcard.live{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .bcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .tcard.bc{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}
 .bcimg{position:relative;aspect-ratio:7/12;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
-.bcimg img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.bcimg img{width:100%;height:100%;object-fit:contain;display:block;background:none}
 .bcph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;font-family:var(--f-display)}
 .bcph .mono{font-size:1.4rem;color:var(--accent)}
 .bcimg.noimg img{display:none}.bcimg.noimg .bcph{display:flex}
@@ -29,8 +39,7 @@
 .palettes .modes button:first-child{border-radius:999px 0 0 999px}
 .palettes .modes button:last-child{border-radius:0 999px 999px 0}
 .slowbox .note,.slowbox .eyebrow,.slowbox p{font-size:1em}
-</style></head><body>
-<title>Celestial Archive</title>
+</style></head><body><title>Celestial Archive</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Lora:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -220,6 +229,7 @@ details.ev p{margin:6px 0 0 1.2em;font-size:.88rem;max-width:72ch}
 .tarot-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:600px){.tgrid{grid-template-columns:1fr}}
 .tcard{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.tcard:has(img){border-color:transparent}
 .tname{font:700 1.2rem var(--f-display)}
 .timg{font-style:italic;color:var(--muted);font-size:.9rem}
 a{color:var(--accent)}
@@ -228,7 +238,7 @@ a{color:var(--accent)}
 .wave .mark.ecl.solar span{bottom:40px}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font:inherit;text-decoration:underline}
 .bars.thin{gap:1px;height:200px}.bars.thin .fill{border-radius:1px 1px 0 0;padding:0}
-.bar.today .fill{box-shadow:0 0 0 2px var(--accent)}
+.bar.today .fill{box-shadow:0 0 0 2px #fff}
 .dlabels{display:grid;gap:4px;margin-top:4px;font:400 .66rem/1.25 var(--f-mono);color:var(--muted);text-align:center}
 .dlabels span{white-space:nowrap}.dlabels .t{color:var(--accent);font-weight:500}.dlabels .sel{color:var(--ink);font-weight:500}
 .calc{scroll-margin-top:12px}.calct td,.calct th{vertical-align:top}.calct .num{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
@@ -386,8 +396,35 @@ h1,h2{color:var(--head,var(--ink))}
 .wave{--wave:#9b9ba3;--wave-fill:rgba(155,155,163,.18)}
 :root[data-theme$="dark"] .wave{--wave:#c4c4cc;--wave-fill:rgba(196,196,204,.12)}
 @media (prefers-color-scheme: dark){:root:not([data-theme]) .wave{--wave:#c4c4cc;--wave-fill:rgba(196,196,204,.12)}}
+/* Rainbow Sun (Folktek colour picker 0.1.4): the picked colour becomes the accent. */
+:root.fkcp-picked{--accent:hsl(var(--fkcp-h) var(--fkcp-s) var(--fkcp-l))}
+.fkcp { position: relative; display: flex; align-items: center; gap: 10px; }
+.fkcp-label { font-weight: 400; min-width: 0; }
+.fkcp-iso { isolation: isolate; }
+.fkcp-scr { mix-blend-mode: screen; }
+.fkcp-btn { padding: 2px; width: 53px; height: 53px; border: 0; border-radius: 50%; background: transparent; line-height: 0; cursor: pointer; }
+.fkcp-btn svg { width: 100%; height: 100%; display: block; }
+.fkcp-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #2b2b30; }
+.fkcp-big { border-radius: 16px; }
+.fkcp-big:focus, .fkcp-big:focus-visible { outline: none; }
+.fkcp-big:focus-visible { box-shadow: 0 0 0 2px #2b2b30; }
+.fkcp-pop { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(320px, 88vw); z-index: 5; box-sizing: border-box;
+  background: #000; border-radius: 16px; padding: 12px; color: #fff; text-align: center; font-size: 13px; }
+.fkcp-pop.fkcp-below { bottom: auto; top: calc(100% + 8px); }
+.fkcp-pop[hidden] { display: none; }
+.fkcp-big { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: none; }
+.fkcp-title { margin: 0 0 8px; color: inherit; font-family: "Source Serif 4", Georgia, serif; font-size: 15px; font-weight: 600; }
+.fkcp-reset { margin-top: 8px; padding: 4px 12px; font: inherit; font-size: 13px; color: inherit; background: transparent;
+  border: 1px solid currentColor; border-radius: 9px; cursor: pointer; opacity: .7; }
+.fkcp-reset:hover { opacity: 1; }
+.fkcp-slider { display: block; width: 100%; height: 14px; margin: 10px 0 0; padding: 0; border-radius: 7px; -webkit-appearance: none; appearance: none;
+  background: linear-gradient(to right, hsl(0 100% 50%), hsl(60 100% 48%), hsl(120 100% 42%), hsl(180 100% 45%), hsl(240 100% 58%), hsl(300 100% 52%), hsl(360 100% 50%)); }
+.fkcp-slider::-webkit-slider-runnable-track { background: transparent; height: 14px; }
+.fkcp-slider::-moz-range-track { background: transparent; height: 14px; }
+.fkcp-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -3px; border-radius: 50%; background: #fff; border: 2px solid #0d0b0f; box-shadow: 0 0 0 1px #fff; cursor: grab; }
+.fkcp-slider::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #0d0b0f; box-shadow: 0 0 0 1px #fff; cursor: grab; }
+.fkcp-tint { margin-top: 8px; background: linear-gradient(to right, hsl(var(--fkcp-bh, 339) var(--fkcp-bs, 90%) var(--fkcp-bl, 52%)), #fff); }
 </style>
-<script>try{const p=localStorage.getItem("orakel-pal")||"orig",m=localStorage.getItem("orakel-mode")||"auto";if(p!=="orig"){const d=m==="light"||m==="dark"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",p+"-"+d)}else if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m)}catch(e){}</script>
 <div class="wrap">
   <header>
     <span class="eyebrow">Den Oseriösa Hexverksamheten · Bureau of Celestial Wobbliness</span>
@@ -437,99 +474,99 @@ h1,h2{color:var(--head,var(--ink))}
     <div class="seg" id="lvK"><button type="button" data-k="o">Overall</button><button type="button" data-k="mm">Mental focus</button><button type="button" data-k="c">Capacity</button><button type="button" data-k="s">Social</button><button type="button" data-k="w">Money</button><button type="button" data-k="b">Body</button><button type="button" data-k="cr">Creativity</button></div>
     <div id="lvBody"></div>
   </details>
-  <footer><div class="palettes" id="palettes" role="group" aria-label="Colour scheme" style="margin-bottom:12px"></div><a id="ftLink" href="https://folktek.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-family:var(--f-mono)"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" style="fill:var(--ink)"><circle cx="20" cy="20" r="8"/><polygon points="18.19,10.67 20.00,0.50 21.81,10.67"/><polygon points="25.31,12.12 33.79,6.21 27.88,14.69"/><polygon points="29.33,18.19 39.50,20.00 29.33,21.81"/><polygon points="27.88,25.31 33.79,33.79 25.31,27.88"/><polygon points="21.81,29.33 20.00,39.50 18.19,29.33"/><polygon points="14.69,27.88 6.21,33.79 12.12,25.31"/><polygon points="10.67,21.81 0.50,20.00 10.67,18.19"/><polygon points="12.12,14.69 6.21,6.21 14.69,12.12"/></svg>folktek.org</a><a href="https://folktek.org/wobbliness/" target="_blank" rel="noopener" style="display:block;margin-top:8px;color:var(--accent);font-family:var(--f-mono);font-size:.85rem">The Unified Theory of Wobbliness ↗</a><div style="margin-top:8px;font-size:.8rem;color:var(--muted)"><span style="display:inline-block;transform:scaleX(-1);font-size:1rem" aria-label="Copyleft">©</span> Copyleft: open source, free to copy and distribute.</div></footer>
+  <footer style="display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:12px;align-items:center;text-align:left"><style>#ftLink{grid-column:2;grid-row:1;justify-self:end}footer>*:not(#ftLink):not(style){grid-column:1}</style><div id="sunpick" style="margin-bottom:12px"></div><a id="ftLink" href="https://folktek.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-family:var(--f-mono)"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" style="fill:var(--ink)"><circle cx="20" cy="20" r="8"/><polygon points="18.19,10.67 20.00,0.50 21.81,10.67"/><polygon points="25.31,12.12 33.79,6.21 27.88,14.69"/><polygon points="29.33,18.19 39.50,20.00 29.33,21.81"/><polygon points="27.88,25.31 33.79,33.79 25.31,27.88"/><polygon points="21.81,29.33 20.00,39.50 18.19,29.33"/><polygon points="14.69,27.88 6.21,33.79 12.12,25.31"/><polygon points="10.67,21.81 0.50,20.00 10.67,18.19"/><polygon points="12.12,14.69 6.21,6.21 14.69,12.12"/></svg>folktek.org</a><a href="https://folktek.org/wobbliness/" target="_blank" rel="noopener" style="display:block;margin-top:8px;color:var(--accent);font-family:var(--f-mono);font-size:.85rem">The Unified Theory of Wobbliness ↗</a><div style="margin-top:8px;font-size:.8rem;color:var(--muted)"><span style="display:inline-block;transform:scaleX(-1);font-size:1rem" aria-label="Copyleft">©</span> Copyleft: open source, free to copy and distribute.</div><div id="verstamp" style="margin-top:6px;font:400 .72rem var(--f-mono);color:var(--muted)">Celestial Archive Live v0.1.4 · 2026-11-25 20:50 UTC</div></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
 const MINORS={
 Wands:[
-["Ace","A hand comes out of a cloud holding a sprouting wand, a castle on a hill below.","A spark of energy or a new project. Grab it."],
-["Two","A man on a castle wall holds a globe, looking out to sea, one wand in hand and one fixed to the wall.","Planning the next move. The world is bigger than here."],
-["Three","A man on a cliff watches ships sail out, three wands planted around him.","Your efforts are out there; wait for them to come back."],
-["Four","Four wands hung with a garland; two people wave bouquets, a castle behind.","Celebration, homecoming, a stable base."],
-["Five","Five young men swing wands at each other in a scuffle.","Squabbles and competition. More noise than harm."],
-["Six","A rider wearing a laurel wreath on a wand, people walking alongside.","Recognition and a win. Enjoy it."],
-["Seven","A man on high ground fights off six wands coming from below.","Holding your ground under pressure."],
-["Eight","Eight wands fly through the air over open country.","Speed. Things move fast; news arrives."],
-["Nine","A bandaged man leans on a wand, eight more standing behind him like a fence.","Tired but still guarding. Nearly there."],
-["Ten","A man bent over carries ten heavy wands toward a town.","Carrying too much. Put some down."],
-["Page","A young man in a desert holds a wand and studies its sprouts.","Curiosity and news; a new interest."],
-["Knight","A knight on a rearing horse charges, wand raised.","Bold, impatient action. Go, but don't burn out."],
-["Queen","A queen on a throne decorated with lions, holding a wand and a sunflower, a black cat at her feet.","Warm, confident, magnetic. Own your space."],
-["King","A king on a throne with lions and salamanders, holding a flowering wand.","Vision and leadership. Set the direction."]],
+["Ace","","A spark of energy or a new project. Grab it."],
+["Two","","Planning the next move. The world is bigger than here."],
+["Three","","Your efforts are out there; wait for them to come back."],
+["Four","","Celebration, homecoming, a stable base."],
+["Five","","Squabbles and competition. More noise than harm."],
+["Six","","Recognition and a win. Enjoy it."],
+["Seven","","Holding your ground under pressure."],
+["Eight","","Speed. Things move fast; news arrives."],
+["Nine","","Tired but still guarding. Nearly there."],
+["Ten","","Carrying too much. Put some down."],
+["Page","","Curiosity and news; a new interest."],
+["Knight","","Bold, impatient action. Go, but don't burn out."],
+["Queen","","Warm, confident, magnetic. Own your space."],
+["King","","Vision and leadership. Set the direction."]],
 Cups:[
-["Ace","A hand from a cloud holds an overflowing cup; a dove drops a wafer into it.","Love, feeling, a new emotional start."],
-["Two","A man and a woman exchange cups; a winged lion's head floats above them.","Connection, partnership, mutual attraction."],
-["Three","Three women raise cups in a dance among fruit.","Friends, celebration, community."],
-["Four","A man sits under a tree with arms crossed, ignoring a cup offered from a cloud.","Bored or closed off. Look at what's offered."],
-["Five","A cloaked figure mourns over three spilled cups; two stand behind him.","Grief over loss. Something still remains."],
-["Six","A child gives a cup of flowers to a smaller child in an old courtyard.","Memories, innocence, kindness."],
-["Seven","Seven cups float in clouds, each holding a different vision.","Too many fantasies. Pick a real one."],
-["Eight","A figure walks away at night from eight stacked cups toward mountains.","Leaving what no longer satisfies."],
-["Nine","A content man sits arms crossed in front of nine cups on a curved shelf.","Wish fulfilled, satisfaction."],
-["Ten","A couple embraces under a rainbow of cups; two children dance.","Lasting happiness, family, home."],
-["Page","A young man looks at a fish popping out of his cup.","An emotional message or a creative surprise."],
-["Knight","A knight rides calmly, holding a cup out like an offering.","Romance, invitations, following the heart."],
-["Queen","A queen at the water's edge gazes at an ornate covered cup.","Deep feeling, intuition, care."],
-["King","A king on a throne floating on the sea, calm while waves move around him.","Emotional maturity, calm in rough water."]],
+["Ace","","Love, feeling, a new emotional start."],
+["Two","","Connection, partnership, mutual attraction."],
+["Three","","Friends, celebration, community."],
+["Four","","Bored or closed off. Look at what's offered."],
+["Five","","Grief over loss. Something still remains."],
+["Six","","Memories, innocence, kindness."],
+["Seven","","Too many fantasies. Pick a real one."],
+["Eight","","Leaving what no longer satisfies."],
+["Nine","","Wish fulfilled, satisfaction."],
+["Ten","","Lasting happiness, family, home."],
+["Page","","An emotional message or a creative surprise."],
+["Knight","","Romance, invitations, following the heart."],
+["Queen","","Deep feeling, intuition, care."],
+["King","","Emotional maturity, calm in rough water."]],
 Swords:[
-["Ace","A hand from a cloud holds an upright sword topped with a crown.","Clarity, a breakthrough, the truth cuts through."],
-["Two","A blindfolded woman sits by the sea holding two crossed swords.","A stalemate. Avoiding a choice."],
-["Three","Three swords pierce a heart in the rain.","Heartbreak or painful truth. It passes."],
-["Four","A knight's effigy lies on a tomb, hands in prayer, one sword under him and three on the wall.","Rest and recovery. Stop."],
-["Five","A smug man gathers swords while two others walk away defeated.","A hollow win. Is it worth it?"],
-["Six","A ferryman takes a woman and child across water, six swords in the boat.","Moving on to calmer water."],
-["Seven","A man sneaks off with five swords, leaving two behind.","Sneakiness, strategy, getting away with something."],
-["Eight","A bound, blindfolded woman stands among eight swords stuck in the ground.","Feeling trapped, mostly by your own thoughts."],
-["Nine","A woman sits up in bed, face in her hands; nine swords on the wall behind.","Worry and sleepless nights. It's worse in your head."],
-["Ten","A man lies face down with ten swords in his back; dawn rises behind.","Rock bottom. It can only get better."],
-["Page","A young man holds a sword up on windy ground, alert.","Curiosity, watchfulness, new ideas."],
-["Knight","A knight charges full speed into the wind, sword raised.","Rushing in, sharp and fast. Watch what you cut."],
-["Queen","A queen raises a sword, one hand open, clouds below her.","Clear-headed, honest, independent."],
-["King","A king faces forward on a throne, holding an upright sword.","Clear judgement, logic, authority."]],
+["Ace","","Clarity, a breakthrough, the truth cuts through."],
+["Two","","A stalemate. Avoiding a choice."],
+["Three","","Heartbreak or painful truth. It passes."],
+["Four","","Rest and recovery. Stop."],
+["Five","","A hollow win. Is it worth it?"],
+["Six","","Moving on to calmer water."],
+["Seven","","Sneakiness, strategy, getting away with something."],
+["Eight","","Feeling trapped, mostly by your own thoughts."],
+["Nine","","Worry and sleepless nights. It's worse in your head."],
+["Ten","","Rock bottom. It can only get better."],
+["Page","","Curiosity, watchfulness, new ideas."],
+["Knight","","Rushing in, sharp and fast. Watch what you cut."],
+["Queen","","Clear-headed, honest, independent."],
+["King","","Clear judgement, logic, authority."]],
 Pentacles:[
-["Ace","A hand from a cloud holds a pentacle over a garden with an archway.","A new practical or money opportunity."],
-["Two","A young man juggles two pentacles in a loop while ships ride waves behind.","Juggling things. Keep the balance."],
-["Three","A stonemason works in a church while two people look at plans.","Skill and teamwork. Good work gets seen."],
-["Four","A crowned man clutches one pentacle, with one under each foot and one on his head.","Holding on tight. Security vs being stuck."],
-["Five","Two poor figures walk through snow past a lit church window.","Hard times, feeling left out. Help is nearby."],
-["Six","A merchant weighs coins in scales and gives to two kneeling people.","Giving and receiving. Fair exchange."],
-["Seven","A farmer leans on his hoe, looking at pentacles growing on a bush.","Patience; checking how the investment grows."],
-["Eight","A craftsman carves pentacles one by one at a bench.","Practice and hard work. Get good at it."],
-["Nine","A woman in a rich garden with a falcon on her hand.","Self-made comfort and independence."],
-["Ten","An old man with dogs, a family under an archway, ten pentacles across the scene.","Wealth, family, legacy."],
-["Page","A young man in a field gazes at a pentacle held up in his hands.","A practical start; studying, planning."],
-["Knight","A knight sits still on a heavy horse, looking at a pentacle, ploughed fields behind.","Slow, steady, reliable progress."],
-["Queen","A queen in a garden holds a pentacle in her lap; a rabbit nearby.","Down-to-earth care, comfort, abundance."],
-["King","A king on a throne carved with bulls, vines all round, holding a pentacle.","Material success, stability, provider."]]
+["Ace","","A new practical or money opportunity."],
+["Two","","Juggling things. Keep the balance."],
+["Three","","Skill and teamwork. Good work gets seen."],
+["Four","","Holding on tight. Security vs being stuck."],
+["Five","","Hard times, feeling left out. Help is nearby."],
+["Six","","Giving and receiving. Fair exchange."],
+["Seven","","Patience; checking how the investment grows."],
+["Eight","","Practice and hard work. Get good at it."],
+["Nine","","Self-made comfort and independence."],
+["Ten","","Wealth, family, legacy."],
+["Page","","A practical start; studying, planning."],
+["Knight","","Slow, steady, reliable progress."],
+["Queen","","Down-to-earth care, comfort, abundance."],
+["King","","Material success, stability, provider."]]
 };
 
 /* Tarot: Rider-Waite-Smith. Readings are plain-language summaries from general knowledge.
    Astrological links follow the Golden Dawn attributions (general knowledge). */
 const T_MAJ=[
 // name, image, short, deep, shadow, ask, astro {k:'sign'|'planet', v}
-["The Fool","A young traveller in bright clothes steps toward a cliff edge, a small bag on a stick over his shoulder and a white rose in his hand. A white dog jumps at his heels; the sun is behind him and mountains in the distance.","A fresh start taken on trust.","The Fool is the beginning before you know enough to be afraid. It's the part of you that says yes to something new because it feels alive, not because it's been planned. It often turns up when a door is opening and the honest answer is that nobody knows where it leads. The dog is instinct: it's warning and cheering at the same time.","Recklessness, ignoring obvious risks, running away and calling it freedom.","Take the step if it feels alive, but look where your feet land.",{k:"planet",v:"Uranus"}],
-["The Magician","A young man in a red robe over white stands at a table, one hand raising a wand to the sky, the other pointing to the ground. On the table lie a cup, a sword, a pentacle and a wand. An infinity sign floats over his head; roses and lilies grow around him.","You have the tools; focus and act.","The Magician says everything you need is already on the table. It's about skill, will and directing energy: taking what's above (ideas, inspiration) and grounding it below (action, results). This is a card for making things happen, especially by speaking, making or connecting things up. It favours starting now with what you have rather than waiting for more.","Manipulation, showing off, scattered energy, talking more than doing.","Pick one thing and put your full attention on it.",{k:"planet",v:"Mercury"}],
-["The High Priestess","A woman in blue robes sits between a black pillar and a white pillar, a half-hidden scroll in her lap and a crescent moon at her feet. Behind her a veil embroidered with pomegranates hides what's beyond.","Inner knowing; wait and listen.","The High Priestess is what you know without being able to explain it. She sits between opposites and doesn't pick a side; she holds the secret until it's time. In a reading she asks you to trust intuition, dreams and quiet signals over loud arguments. It's not a card for action: what's needed is patience while something becomes clear underneath.","Secrets kept too long, cutting yourself off, ignoring your gut because it isn't logical.","Be still and listen before you speak or move.",{k:"planet",v:"Moon"}],
-["The Empress","A crowned woman relaxes on red cushions in a field of ripe wheat. A heart-shaped shield with the sign of Venus rests beside her, trees grow thick behind, and a stream falls through the woods.","Growth, comfort, making and caring.","The Empress is abundance that comes from tending things: gardens, bodies, projects, people. She's the creative, sensual side of life, where things grow because they're fed and given time. In a reading she points to fertility of all kinds, pleasure, beauty and nurture. She says let things ripen at their own pace and enjoy the body you're in.","Smothering, overindulgence, giving until you're empty, creative block from neglecting yourself.","Feed what you want to grow, including yourself.",{k:"planet",v:"Venus"}],
-["The Emperor","A stern bearded man in armour under a red robe sits on a stone throne carved with rams' heads. He holds a sceptre and an orb; bare red mountains rise behind him.","Structure, rules, taking charge.","The Emperor is order: boundaries, plans, authority and responsibility. He's the one who builds the frame so things can work. In a reading he can point to a father figure, a boss, or your own ability to lead and decide. He asks you to take charge of your situation with clear rules instead of hoping it sorts itself out.","Rigidity, control, bossiness, coldness, rules for their own sake.","Set the frame: decide the rules and stick to them.",{k:"sign",v:"Aries"}],
-["The Hierophant","A religious figure in red robes and a triple crown sits between two grey pillars, one hand raised in blessing. Two kneeling monks face him; crossed keys lie at his feet.","Tradition, teachers, the accepted way.","The Hierophant is the established way of doing things: schools, traditions, institutions, mentors. He stands for learning from those who came before and for belonging to something bigger. In a reading it can mean seeking advice, following a proven method or formal commitment. It also asks whether a tradition still serves you.","Dogma, conformity, empty ritual, giving away your judgement to an authority.","Learn the rules properly, then decide which to keep.",{k:"sign",v:"Taurus"}],
-["The Lovers","A naked man and woman stand in a garden under a huge winged angel in the sun. Behind the woman is a tree with a snake coiled in it; behind the man is a tree of flames.","A real choice of the heart.","The Lovers is about union and choice. It's attraction and relationship, but at a deeper level it's about choosing what you truly value and standing behind it. Two paths, two people, two parts of yourself: the card asks for honesty about what you want. A choice made from the heart and aligned with your values is the gift here.","Indecision, temptation, choosing to please others, splitting yourself in two.","Choose what you can stand behind fully.",{k:"sign",v:"Gemini"}],
-["The Chariot","A crowned charioteer in armour stands in a stone chariot under a starry canopy. A black sphinx and a white sphinx sit in front of it, pulling in different directions, with a walled city behind.","Willpower and direction.","The Chariot is victory through willpower and focus. The two sphinxes are opposite forces that would pull you apart; the driver holds them together by will alone, without reins. In a reading it means pushing forward, travel, ambition, winning. It asks you to steer, not to drift.","Forcing things, aggression, control that hides fear, going nowhere fast.","Hold the opposing parts together and move in one direction.",{k:"sign",v:"Cancer"}],
-["Strength","A woman in white with a crown of flowers gently closes the jaws of a lion. An infinity sign floats over her head; the landscape is calm and open.","Quiet strength and patience.","Strength isn't force: it's the gentle power that tames what's wild. The woman calms the lion with patience and kindness, not a whip. In a reading it's courage, self-control and compassion, especially toward your own instincts and anger. It says you're stronger than the situation, but the way through is soft.","Self-doubt, suppressed anger, using force where gentleness would work.","Meet the wild part with patience, not force.",{k:"sign",v:"Leo"}],
-["The Hermit","An old man in a grey cloak stands alone on a snowy peak at night, holding up a lantern with a six-pointed star inside, leaning on a staff.","Withdraw and find your own light.","The Hermit steps away from the crowd to find answers inside. He's the seeker and the wise one: what he has learned lights the way for others too. In a reading it's solitude, reflection, study and inner guidance. It's a good card for stepping back, not for socialising.","Isolation, loneliness, withdrawal that turns into hiding.","Take time alone to think it through.",{k:"sign",v:"Virgo"}],
-["Wheel of Fortune","A great orange wheel marked with letters and symbols turns in the sky. A sphinx sits on top, a snake slides down one side, a red jackal-headed figure rises up the other, and winged creatures read books in the four corners.","Cycles turn; luck shifts.","The Wheel is change you can't control: what goes up comes down and round again. It often marks a turning point, a stroke of luck or a shift in circumstances. In a reading it says a cycle is moving and you're better off riding it than resisting. Notice the pattern: this has happened before.","Bad luck, resisting change, feeling like life happens to you.","Go with the turn and notice the pattern.",{k:"planet",v:"Jupiter"}],
-["Justice","A figure in red sits on a throne between two pillars, holding an upright double-edged sword in one hand and balanced scales in the other.","Fairness, cause and effect.","Justice is truth and consequences: what you put in comes back out. It points to fairness, legal matters, contracts and honest assessment. In a reading it asks you to look clearly at the facts and take responsibility for your part. A decision made with a clear head is favoured.","Unfairness, dishonesty, avoiding accountability, harsh judgement.","Be honest about what's owed, on both sides.",{k:"sign",v:"Libra"}],
-["The Hanged Man","A man hangs upside down by one foot from a living T-shaped tree, his other leg bent behind him. His hands are behind his back and his face is calm, with a halo glowing round his head.","Pause and see it from upside down.","The Hanged Man is surrender: stopping, letting go, waiting. His calm face shows this is chosen, not forced. In a reading it asks you to stop pushing and look at the situation from a completely different angle. Insight comes from pausing, not from more effort.","Stalling, martyrdom, waiting for nothing, sacrifice that leads nowhere.","Stop pushing; turn the problem upside down.",{k:"planet",v:"Neptune"}],
-["Death","A skeleton in black armour rides a white horse, carrying a black banner with a white rose. A king lies fallen; a bishop, a woman and a child kneel or turn away. The sun rises between two towers in the distance.","An ending that clears the way.","Death is transformation, not literal death. Something is finished and needs to go so something new can begin; the sun rising in the background is that new start. In a reading it means endings, release and deep change. Holding on only makes it harder.","Clinging to what's already gone, fear of change, stagnation.","Let it end so something else can begin.",{k:"sign",v:"Scorpio"}],
-["Temperance","An angel with red wings and a sun symbol on the forehead pours water between two cups. One foot stands on land, the other in a pool; a path leads to a glowing crown in the mountains.","Balance and the middle way.","Temperance is mixing opposites until they become something new. It's moderation, patience and finding the right blend. In a reading it suggests healing, cooperation and a steady pace. Not too much, not too little.","Excess, imbalance, impatience, all-or-nothing thinking.","Find the middle way and take it slowly.",{k:"sign",v:"Sagittarius"}],
-["The Devil","A horned, bat-winged figure squats on a black block, holding a torch. A naked man and woman with small horns and tails are chained to the block, but the chains are loose round their necks.","What binds you.","The Devil is attachment: habits, addictions, money, relationships or fears that hold you. The key detail is the loose chains: the people could take them off. In a reading it asks what you're stuck in and how much of the trap is your own agreement. It can also be raw desire and material ambition, which aren't bad in themselves.","Addiction, obsession, feeling trapped, giving your power away.","Look at what has a hold on you, and notice the chain is loose.",{k:"sign",v:"Capricorn"}],
-["The Tower","Lightning strikes a tall grey tower on a rocky peak, blowing its crown off. Flames pour from the windows and two people fall headfirst.","Sudden upheaval; truth breaks through.","The Tower is the collapse of something built on false foundations. It's sudden: a shock, a revelation, a structure that can't hold. In a reading it can feel bad in the moment but clears what wasn't working. What's left afterwards is real.","Disaster, chaos, fear of change, avoiding the truth until it explodes.","Let the false structure fall; don't rebuild it the same way.",{k:"planet",v:"Mars"}],
-["The Star","A naked woman kneels by a pool, pouring water from one jug into the pool and from another onto the land. A large star shines above with seven smaller stars; a bird sits in a tree.","Hope and healing after a storm.","The Star comes after the Tower: calm, open sky, healing. It's hope, renewal and faith in the future. In a reading it says things are getting better and you can afford to be open. It's also inspiration and a sense of purpose.","Despair, disconnection, losing faith, feeling uninspired.","Be open; trust things are healing.",{k:"sign",v:"Aquarius"}],
-["The Moon","A full moon with a face hangs between two towers. A dog and a wolf howl at it; a crayfish crawls out of a pool onto a path that winds into the distance.","Uncertainty, dreams, fears.","The Moon is the realm of the unclear: dreams, intuition, fear and illusion. The path is there, but it's hard to see. In a reading it says not everything is as it seems and anxieties may be bigger than the facts. Trust your intuition, but check things before you act.","Confusion, deception, anxiety, self-deception.","Don't trust appearances; trust your gut, then check the facts.",{k:"sign",v:"Pisces"}],
-["The Sun","A naked child on a white horse waves a red banner under a huge smiling sun. Sunflowers grow over a grey wall behind.","Joy, clarity, life force.","The Sun is one of the brightest cards: success, warmth, vitality and clarity. Things are seen as they are and they're good. In a reading it means happiness, confidence and good energy. Enjoy it and share it.","Overconfidence, burnout, too much ego.","Enjoy it and let yourself be seen.",{k:"planet",v:"Sun"}],
-["Judgement","An angel blows a trumpet from the clouds. Below, naked people rise from coffins floating on water, arms raised toward the angel.","A wake-up call and renewal.","Judgement is awakening: hearing a call and answering it. It's about reckoning with the past, forgiving, and rising to a new level. In a reading it can mean a big decision, a calling or a second chance. It asks you to own your story and move on.","Self-doubt, refusing the call, being too hard on yourself.","Answer the call; don't hide from it.",{k:"planet",v:"Pluto"}],
-["The World","A dancing figure wrapped in a purple sash holds a wand in each hand inside a large laurel wreath. In the four corners are an angel, an eagle, a lion and a bull.","Completion and wholeness.","The World is a cycle completed: success, wholeness and integration. Everything has come together. In a reading it means finishing, reaching a goal, travel or a sense of belonging. Celebrate, then get ready for the next beginning.","Unfinished business, delays, not letting yourself finish.","Finish it properly and take it in.",{k:"planet",v:"Saturn"}]
+["The Fool","","A fresh start taken on trust.","The Fool is the beginning before you know enough to be afraid. It's the part of you that says yes to something new because it feels alive, not because it's been planned. It often turns up when a door is opening and the honest answer is that nobody knows where it leads. The dog is instinct: it's warning and cheering at the same time.","Recklessness, ignoring obvious risks, running away and calling it freedom.","Take the step if it feels alive, but look where your feet land.",{k:"planet",v:"Uranus"}],
+["The Magician","","You have the tools; focus and act.","The Magician says everything you need is already on the table. It's about skill, will and directing energy: taking what's above (ideas, inspiration) and grounding it below (action, results). This is a card for making things happen, especially by speaking, making or connecting things up. It favours starting now with what you have rather than waiting for more.","Manipulation, showing off, scattered energy, talking more than doing.","Pick one thing and put your full attention on it.",{k:"planet",v:"Mercury"}],
+["The High Priestess","","Inner knowing; wait and listen.","The High Priestess is what you know without being able to explain it. She sits between opposites and doesn't pick a side; she holds the secret until it's time. In a reading she asks you to trust intuition, dreams and quiet signals over loud arguments. It's not a card for action: what's needed is patience while something becomes clear underneath.","Secrets kept too long, cutting yourself off, ignoring your gut because it isn't logical.","Be still and listen before you speak or move.",{k:"planet",v:"Moon"}],
+["The Empress","","Growth, comfort, making and caring.","The Empress is abundance that comes from tending things: gardens, bodies, projects, people. She's the creative, sensual side of life, where things grow because they're fed and given time. In a reading she points to fertility of all kinds, pleasure, beauty and nurture. She says let things ripen at their own pace and enjoy the body you're in.","Smothering, overindulgence, giving until you're empty, creative block from neglecting yourself.","Feed what you want to grow, including yourself.",{k:"planet",v:"Venus"}],
+["The Emperor","","Structure, rules, taking charge.","The Emperor is order: boundaries, plans, authority and responsibility. He's the one who builds the frame so things can work. In a reading he can point to a father figure, a boss, or your own ability to lead and decide. He asks you to take charge of your situation with clear rules instead of hoping it sorts itself out.","Rigidity, control, bossiness, coldness, rules for their own sake.","Set the frame: decide the rules and stick to them.",{k:"sign",v:"Aries"}],
+["The Hierophant","","Tradition, teachers, the accepted way.","The Hierophant is the established way of doing things: schools, traditions, institutions, mentors. He stands for learning from those who came before and for belonging to something bigger. In a reading it can mean seeking advice, following a proven method or formal commitment. It also asks whether a tradition still serves you.","Dogma, conformity, empty ritual, giving away your judgement to an authority.","Learn the rules properly, then decide which to keep.",{k:"sign",v:"Taurus"}],
+["The Lovers","","A real choice of the heart.","The Lovers is about union and choice. It's attraction and relationship, but at a deeper level it's about choosing what you truly value and standing behind it. Two paths, two people, two parts of yourself: the card asks for honesty about what you want. A choice made from the heart and aligned with your values is the gift here.","Indecision, temptation, choosing to please others, splitting yourself in two.","Choose what you can stand behind fully.",{k:"sign",v:"Gemini"}],
+["The Chariot","","Willpower and direction.","The Chariot is victory through willpower and focus. The two sphinxes are opposite forces that would pull you apart; the driver holds them together by will alone, without reins. In a reading it means pushing forward, travel, ambition, winning. It asks you to steer, not to drift.","Forcing things, aggression, control that hides fear, going nowhere fast.","Hold the opposing parts together and move in one direction.",{k:"sign",v:"Cancer"}],
+["Strength","","Quiet strength and patience.","Strength isn't force: it's the gentle power that tames what's wild. The woman calms the lion with patience and kindness, not a whip. In a reading it's courage, self-control and compassion, especially toward your own instincts and anger. It says you're stronger than the situation, but the way through is soft.","Self-doubt, suppressed anger, using force where gentleness would work.","Meet the wild part with patience, not force.",{k:"sign",v:"Leo"}],
+["The Hermit","","Withdraw and find your own light.","The Hermit steps away from the crowd to find answers inside. He's the seeker and the wise one: what he has learned lights the way for others too. In a reading it's solitude, reflection, study and inner guidance. It's a good card for stepping back, not for socialising.","Isolation, loneliness, withdrawal that turns into hiding.","Take time alone to think it through.",{k:"sign",v:"Virgo"}],
+["Wheel of Fortune","","Cycles turn; luck shifts.","The Wheel is change you can't control: what goes up comes down and round again. It often marks a turning point, a stroke of luck or a shift in circumstances. In a reading it says a cycle is moving and you're better off riding it than resisting. Notice the pattern: this has happened before.","Bad luck, resisting change, feeling like life happens to you.","Go with the turn and notice the pattern.",{k:"planet",v:"Jupiter"}],
+["Justice","","Fairness, cause and effect.","Justice is truth and consequences: what you put in comes back out. It points to fairness, legal matters, contracts and honest assessment. In a reading it asks you to look clearly at the facts and take responsibility for your part. A decision made with a clear head is favoured.","Unfairness, dishonesty, avoiding accountability, harsh judgement.","Be honest about what's owed, on both sides.",{k:"sign",v:"Libra"}],
+["The Hanged Man","","Pause and see it from upside down.","The Hanged Man is surrender: stopping, letting go, waiting. His calm face shows this is chosen, not forced. In a reading it asks you to stop pushing and look at the situation from a completely different angle. Insight comes from pausing, not from more effort.","Stalling, martyrdom, waiting for nothing, sacrifice that leads nowhere.","Stop pushing; turn the problem upside down.",{k:"planet",v:"Neptune"}],
+["Death","","An ending that clears the way.","Death is transformation, not literal death. Something is finished and needs to go so something new can begin; the sun rising in the background is that new start. In a reading it means endings, release and deep change. Holding on only makes it harder.","Clinging to what's already gone, fear of change, stagnation.","Let it end so something else can begin.",{k:"sign",v:"Scorpio"}],
+["Temperance","","Balance and the middle way.","Temperance is mixing opposites until they become something new. It's moderation, patience and finding the right blend. In a reading it suggests healing, cooperation and a steady pace. Not too much, not too little.","Excess, imbalance, impatience, all-or-nothing thinking.","Find the middle way and take it slowly.",{k:"sign",v:"Sagittarius"}],
+["The Devil","","What binds you.","The Devil is attachment: habits, addictions, money, relationships or fears that hold you. The key detail is the loose chains: the people could take them off. In a reading it asks what you're stuck in and how much of the trap is your own agreement. It can also be raw desire and material ambition, which aren't bad in themselves.","Addiction, obsession, feeling trapped, giving your power away.","Look at what has a hold on you, and notice the chain is loose.",{k:"sign",v:"Capricorn"}],
+["The Tower","","Sudden upheaval; truth breaks through.","The Tower is the collapse of something built on false foundations. It's sudden: a shock, a revelation, a structure that can't hold. In a reading it can feel bad in the moment but clears what wasn't working. What's left afterwards is real.","Disaster, chaos, fear of change, avoiding the truth until it explodes.","Let the false structure fall; don't rebuild it the same way.",{k:"planet",v:"Mars"}],
+["The Star","","Hope and healing after a storm.","The Star comes after the Tower: calm, open sky, healing. It's hope, renewal and faith in the future. In a reading it says things are getting better and you can afford to be open. It's also inspiration and a sense of purpose.","Despair, disconnection, losing faith, feeling uninspired.","Be open; trust things are healing.",{k:"sign",v:"Aquarius"}],
+["The Moon","","Uncertainty, dreams, fears.","The Moon is the realm of the unclear: dreams, intuition, fear and illusion. The path is there, but it's hard to see. In a reading it says not everything is as it seems and anxieties may be bigger than the facts. Trust your intuition, but check things before you act.","Confusion, deception, anxiety, self-deception.","Don't trust appearances; trust your gut, then check the facts.",{k:"sign",v:"Pisces"}],
+["The Sun","","Joy, clarity, life force.","The Sun is one of the brightest cards: success, warmth, vitality and clarity. Things are seen as they are and they're good. In a reading it means happiness, confidence and good energy. Enjoy it and share it.","Overconfidence, burnout, too much ego.","Enjoy it and let yourself be seen.",{k:"planet",v:"Sun"}],
+["Judgement","","A wake-up call and renewal.","Judgement is awakening: hearing a call and answering it. It's about reckoning with the past, forgiving, and rising to a new level. In a reading it can mean a big decision, a calling or a second chance. It asks you to own your story and move on.","Self-doubt, refusing the call, being too hard on yourself.","Answer the call; don't hide from it.",{k:"planet",v:"Pluto"}],
+["The World","","Completion and wholeness.","The World is a cycle completed: success, wholeness and integration. Everything has come together. In a reading it means finishing, reaching a goal, travel or a sense of belonging. Celebrate, then get ready for the next beginning.","Unfinished business, delays, not letting yourself finish.","Finish it properly and take it in.",{k:"planet",v:"Saturn"}]
 ];
 const SUIT={Wands:{el:"fire",dom:"drive, creativity and action"},Cups:{el:"water",dom:"feelings and relationships"},Swords:{el:"air",dom:"thoughts, conflict and truth"},Pentacles:{el:"earth",dom:"work, money and the body"}};
 // decans for 2–10: [sign index, decan 0..2]
@@ -686,7 +723,7 @@ const STEM={"甲":"Yang Wood","乙":"Yin Wood","丙":"Yang Fire","丁":"Yin Fire
 let GOD={};
 const BR={"子":"Rat","丑":"Ox","寅":"Tiger","卯":"Rabbit","辰":"Dragon","巳":"Snake","午":"Horse","未":"Goat","申":"Monkey","酉":"Rooster","戌":"Dog","亥":"Pig"};
 let NB=[];
-const CLASH=["子午","丑未","寅申","卯酉","辰戌","巳亥"],COMB=["子丑","寅亥","卯戌","辰酉","巳申","午未"];let TRINE="寅午戌",TRINE_EL="fire",MYDAY="丙寅";
+const CLASH=["子午","丑未","寅申","卯酉","辰戌","巳亥"],COMB=["子丑","寅亥","卯戌","辰酉","巳申","午未"];let TRINE="",TRINE_EL="",MYDAY="";
 const pair=(a,b,L)=>L.some(p=>p===a+b||p===b+a);
 /* ===== People: you by default; anyone else is saved in this browser only ===== */
 const DEFAULT_PERSON={id:"example",name:"Example (1 Jan 2000)",y:2000,mo:1,d:1,h:12,mi:0,noTime:false,place:{name:"Stockholm, Sweden",cc:"SE",lat:59.33,lon:18.07,tz:"Europe/Stockholm"}};
@@ -1101,7 +1138,7 @@ function keyDates(start,n){
       if((((prev.pos.Sun-NATAL.Sun+540)%360)-180)<0&&(((d.pos.Sun-NATAL.Sun+540)%360)-180)>=0)ev.push({t:day,ic:"sr",title:"Solar return (your astrological birthday)",more:["The Sun is back where it was when you were born. In Western astrology, the chart for this moment colours the year ahead.",(`In Human Design and Gene Keys, the Sun is back in gate ${ME_().P.Sun.g}.${ME_().P.Sun.l} and the Earth in ${ME_().P.Earth.g}.${ME_().P.Earth.l}: your Life's Work and Evolution keys. A yearly reset of your core themes.`)]});
       const sg=gateOf(d.pos.Sun).g;if(sg!==gateOf(prev.pos.Sun).g){const eg=gateOf(d.pos.Earth).g;ev.push({t:day,ic:"gate",title:`Sun into gate ${sg}, Earth ${eg}`,more:[`About every 6 days the Sun moves into a new Human Design gate. That gate sets the collective theme for the week: ${sg} ${HDN[sg]} with Earth in ${eg} ${HDN[eg]}.`,GK[sg]?`Gene Keys ${sg}: ${GK[sg][0]} → ${GK[sg][1]} → ${GK[sg][2]}. Notice the shadow, practise the gift.`:`Gene Keys ${sg}: look up the shadow/gift on genekeys.com.`,(NATAL_HD[sg]||NATAL_HD[eg])?`This is a gate in your own chart (${[NATAL_HD[sg]&&`${sg}: ${NATAL_HD[sg]}`,NATAL_HD[eg]&&`${eg}: ${NATAL_HD[eg]}`].filter(Boolean).join("; ")}), so it hits close to home.`:""].filter(Boolean)})}
     }
-    if(d.pillar===MYDAY)ev.push(!IS_J?{t:day,ic:"bz",title:`${MYDAY} day: your own day pillar returns`,more:[`In Chinese astrology your own day is the ${MYDAY} pillar (${STEM[MYDAY[0]]} ${BR[MYDAY[1]]}). Every 60 days the same pillar comes round.`,`These days amplify you: your ${MY_EL} and your ${BR[MYDAY[1]]}. Good for acting on what's yours; others may find you a lot.`]}:{t:day,ic:"bz",title:"丙寅 day: your own day pillar returns",more:["In Chinese astrology your own day is the 丙寅 Fire Tiger pillar. Every 60 days the same pillar comes round.","These days amplify you: your fire and your Tiger, and the fire trine is fully lit. Good for acting on what's yours; others may find you a lot."]});
+    if(d.pillar===MYDAY)ev.push({t:day,ic:"bz",title:`${MYDAY} day: your own day pillar returns`,more:[`In Chinese astrology your own day is the ${MYDAY} pillar (${STEM[MYDAY[0]]} ${BR[MYDAY[1]]}). Every 60 days the same pillar comes round.`,`These days amplify you: your ${MY_EL} and your ${BR[MYDAY[1]]}. Good for acting on what's yours; others may find you a lot.`]});
     prev=d;
   }
   return ev.sort((a,b)=>a.t-b.t);
@@ -1762,9 +1799,9 @@ west:["What is Western astrology?",["Western astrology reads the sky at the exac
 bazi:["What is Chinese astrology (BaZi)?",["BaZi means 'eight characters', also called the Four Pillars of Destiny. It works from the Chinese solar calendar. Your birth year, month, day and hour each make a pillar of two characters: a <b>heavenly stem</b> on top (one of ten: the five elements wood, fire, earth, metal and water, each in a yang and a yin form) and an <b>earthly branch</b> below (one of the twelve animals). Four pillars of two characters: eight characters.","The top character of the day pillar is your <b>Day Master</b>: that's you. Everything else is read by how its element relates to yours: what feeds you, what you feed, what you control, what controls you and what is the same as you. These relationships are called the Ten Gods. Each animal also holds hidden stems, extra elements tucked inside it, and the element bar shows the overall balance. Animals that clash, combine or form a trine (three animals of the same element) colour the chart. The year turns at Lichun (about 4 February) and the months at the solar terms, not on 1 January. The hour pillar needs a birth time."],"https://en.wikipedia.org/wiki/Four_Pillars_of_Destiny"],
 hd:["What is Human Design?",["Human Design was put together by Ra Uru Hu in 1987. It blends Western astrology, the I Ching, the Kabbalah Tree of Life and the Hindu chakra system. It uses two moments: your birth (the <b>Personality</b> side, conscious, shown in black) and the moment about three months earlier when the Sun was 88° back (the <b>Design</b> side, unconscious, shown in red). At both moments each planet switches on one of 64 <b>gates</b>, one per I Ching hexagram, each split into six lines.","The bodygraph shows nine <b>centres</b> joined by 36 <b>channels</b>. When the gates at both ends of a channel are switched on, the channel and its two centres are defined (coloured in): something consistent and reliable in you. White centres are open: there you take in and amplify what's around you. From this come your <b>type</b> (how your energy works), <b>strategy</b> (how to meet life so it flows), <b>authority</b> (how you make good decisions), <b>profile</b> (your role, from the lines of your Sun and Earth) and <b>incarnation cross</b> (your life theme)."],"https://www.jovianarchive.com/"],
 gk:["What is Gene Keys?",["Gene Keys is Richard Rudd's system, first published in 2009. It uses the same 64 I Ching hexagrams and the same birth and design moments as Human Design, but reads them as a path of contemplation rather than mechanics. Each key has three levels: <b>Shadow</b>, the reactive habit you fall into under stress; <b>Gift</b>, what the same energy becomes when you notice the shadow; <b>Siddhi</b>, the rare, fully opened state, more a direction than a goal.","Your profile places your keys in 12 <b>spheres</b> (Core and Vocation share one key), taken from the Sun, Earth, Moon, Venus, Mars and Jupiter at birth and at the design moment. The sphere tells you <i>where</i> in life the key works; the key tells you <i>how</i>. They come in three sequences, read in order: Activation (purpose), Venus (relationships) and Pearl (prosperity). The line after the dot is the flavour of that sphere; line texts per sphere are in the paid Golden Path material and aren't filled in here. The work: hold one key in mind for a while, notice its shadow in daily life without trying to fix it, and the gift tends to show up by itself."],"https://genekeys.com/golden-path/"],
-tarot:["What are tarot birth cards?",["Tarot is a deck of 78 cards. The 22 <b>Major Arcana</b>, from 0 The Fool to 21 The World, are the big life themes; the 56 <b>Minor Arcana</b> are everyday situations in four suits (wands, cups, swords, pentacles). The pictures here are from the original 1909 Rider-Waite-Smith deck.","Your <b>birth cards</b> come from numerology, using the method published by Mary K. Greer (it goes back to Angeles Arrien): add the day, month and year of birth, then add the digits until you get a number from 1 to 22. That's your <b>personality card</b>, how you act and come across. Reduce it once more to a single digit and that's your <b>soul card</b>, what you grow toward. If the total is already under 10, both are the same card. They stay the same your whole life. The 'card of these ten days' on the day view is a separate thing: it follows the Sun through the 36 ten-degree slices of the zodiac."],"https://marykgreer.com/2011/08/17/who-are-you-in-the-tarot/"],
-runes:["What are runes?",["Runes are ancient symbols: each one is a sound, a meaning and a sign at once. The <b>Elder Futhark</b> has 24 of them: Fehu is cattle and wealth, Hagall is hail, Sól is the sun, and so on. They were used for writing and carving, and today also for reflection and divination.","The <b>runic half-month calendar</b> (from Nigel Pennick and Freya Aswynn) splits the year into 24 half-months of about 15 days, starting with Fehu on 29 June. The half-month you were born in gives your <b>birth rune</b>. The <b>Moon</b> and <b>rising</b> runes here use the same 15° slices applied to your Moon and Ascendant: that's an extension made for this almanac, not part of the traditional calendar. The rising rune needs a birth time."],"https://en.wikipedia.org/wiki/Elder_Futhark"]};
-function sysIntro(k){const [h,ps,u]=SYS_INTRO[k];return `<details class="ctx sysintro"><summary>${h}</summary>${ps.map(p=>`<p class="lpp">${p}</p>`).join("")}</details>`}
+tarot:["What are tarot birth cards?",["Tarot is a deck of 78 cards. The 22 <b>Major Arcana</b>, from 0 The Fool to 21 The World, are the big life themes; the 56 <b>Minor Arcana</b> are everyday situations in four suits (wands, cups, swords, pentacles). The pictures are a cat-themed deck restyled in the Rider-Waite-Smith manner.","Your <b>birth cards</b> come from numerology, using the method published by Mary K. Greer (it goes back to Angeles Arrien): add the day, month and year of birth, then add the digits until you get a number from 1 to 22. That's your <b>personality card</b>, how you act and come across. Reduce it once more to a single digit and that's your <b>soul card</b>, what you grow toward. If the total is already under 10, both are the same card. They stay the same your whole life. The 'card of these ten days' on the day view is a separate thing: it follows the Sun through the 36 ten-degree slices of the zodiac."],"https://marykgreer.com/2011/08/17/who-are-you-in-the-tarot/"],
+runes:["What do runes mean?",["Runes are the letters of the old Germanic alphabets. The oldest set, the Elder Futhark, has 24 of them, and each carries a meaning as well as a sound: Fehu means wealth that moves, Hagall means hail that clears the ground, Sól means the sun.","Each rune gives one core theme. Your birth rune is the theme you work with, and your Moon rune is the style you react with."],"https://en.wikipedia.org/wiki/Elder_Futhark"]};
+function sysIntro(k){const [h,ps]=SYS_INTRO[k];return `<div class="tcard"><div class="eyebrow">${h}</div>${ps.map(p=>`<p class="lpp">${p}</p>`).join("")}</div>`}
 const CH_SYS=[["west","Western",()=>sysIntro("west")+chWest()],["bazi","Chinese",()=>sysIntro("bazi")+chBazi()],["hd","Human Design",()=>sysIntro("hd")+chHD()],["gk","Gene Keys",()=>sysIntro("gk")+chGK()],["tarot","Tarot",()=>sysIntro("tarot")+vTarot(null)],["runes","Runes",()=>sysIntro("runes")+runesHtml()]];
 let CH_TAB="west";try{const x=localStorage.getItem("orakel-ctab");if(CH_SYS.some(s=>s[0]===x))CH_TAB=x}catch(e){}
 function chartsPanel(){
@@ -1815,7 +1852,12 @@ function reading(d){if(SCORE_MODE!=="orig"&&d.auto.comb){const c=d.auto.comb,md=
 const MOONF=[[.031,'w'],[.076,'w'],[.134,'w'],[.21,'w'],[.307,'w'],[.341,'w'],[.42,'w'],[.579,'w'],[.739,'w'],[.803,'w'],[.915,'w'],[.965,'w'],[.995,'f'],[.968,'f'],[.915,'x'],[.834,'x'],[.73,'x'],[.664,'x'],[.534,'x'],[.335,'x'],[.233,'x'],[.179,'x'],[.101,'x']];
 function moonFrame(p){p=norm(p);const f=(1-Math.cos(p*Math.PI/180))/2;if(f<.012)return"new";const ok=p<=180?['w','f']:['x','f'];let best=-1,bd=9;MOONF.forEach((m,i)=>{if(!ok.includes(m[1]))return;const d=Math.abs(m[0]-f);if(d<bd){bd=d;best=i}});return String(best).padStart(2,"0")}
 function moonGlyph(p,r){const s=2*r+2;return `<img src="moon/${moonFrame(p)}.png" width="${s}" height="${s}" alt="" aria-hidden="true" style="display:block;border-radius:50%;flex:none">`}
-
+function moonGlyphLegacy(p,r){
+  const rad=p*Math.PI/180,rx=Math.abs(Math.cos(rad))*r;let path;
+  if(p<=180){const sw=p<90?0:1;path=`M0,${-r}A${r},${r} 0 0 1 0,${r}A${rx},${r} 0 0 ${sw} 0,${-r}Z`}
+  else{const sw=p>270?1:0;path=`M0,${-r}A${r},${r} 0 0 0 0,${r}A${rx},${r} 0 0 ${sw} 0,${-r}Z`}
+  return `<svg viewBox="${-r-1} ${-r-1} ${2*r+2} ${2*r+2}" width="${2*r+2}" height="${2*r+2}" aria-hidden="true"><circle r="${r}" fill="var(--moon-dark)" stroke="var(--line)" stroke-width="0.8"/><path d="${path}" fill="var(--moon-lit)"/></svg>`;
+}
 
 function renderTimeline(){
   const days=[...Array(N)].map((_,i)=>calcDay(addDays(start,i)));
@@ -1902,9 +1944,9 @@ function autoConc(d,sys){
 /* Tarot card of the day: the card for the Moon's ten-degree slice of the zodiac */
 function dayCard(d,small){
   const ml=norm(d.pos.Moon),c=cardOfDecan(Math.floor(ml/30),Math.floor((ml%30)/10));if(!c)return"";
-  if(small)return `<div style="display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel)">${!c.court&&c.num>=2&&c.num<=10?`<img src="cards/${c.suit.toLowerCase()}${String(c.num).padStart(2,"0")}.jpg" alt="${esc(c.name)}" style="width:78px;border-radius:5px;flex:none">`:""}<div><div class="eyebrow">Tarot card of the day</div><div style="font-weight:700;font-size:1.05rem">${esc(c.name)}</div><p style="margin:4px 0"><b>${esc(c.short)}</b> ${esc(c.ask)}</p><p class="note">Picked by where the Moon is today, so it changes about once a day.</p></div></div>`;
-  const img=!c.court&&c.num>=2&&c.num<=10?`<img src="cards/${c.suit.toLowerCase()}${String(c.num).padStart(2,"0")}.jpg" alt="${esc(c.name)}, Rider-Waite-Smith" loading="lazy">`:"";
-  return `<div class="tcard bc"><div class="bcimg">${img}<div class="bcph"><b>${esc(c.name)}</b></div></div><div><div class="eyebrow">Tarot card of the day</div><div class="tname">${esc(c.name)}</div><p><b>${esc(c.short)}</b></p><p><span class="chip hard">shadow</span> ${esc(c.shadow)}</p><p><span class="chip good">asks</span> ${esc(c.ask)}</p><p class="note">Picked by where the Moon is today, so it changes about once a day.</p></div></div>`;
+  if(small)return `<div style="display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel)">${!c.court&&c.num>=2&&c.num<=10?`<img src="cards-art/${c.suit.toLowerCase()}${String(c.num).padStart(2,"0")}.png" alt="${esc(c.name)}" style="width:78px;border-radius:5px;flex:none">`:""}<div><div class="eyebrow">Tarot card of the day</div><div style="font-weight:700;font-size:1.05rem">${esc(c.name)}</div><p style="margin:4px 0">${esc(c.deep)}</p><p style="margin:4px 0"><b>${esc(c.short)}</b> ${esc(c.ask)}</p><p class="note">Picked by where the Moon is today, so it changes about once a day.</p></div></div>`;
+  const img=!c.court&&c.num>=2&&c.num<=10?`<img src="cards-art/${c.suit.toLowerCase()}${String(c.num).padStart(2,"0")}.png" alt="${esc(c.name)}, Rider-Waite-Smith" loading="lazy">`:"";
+  return `<div class="tcard bc"><div class="bcimg">${img}<div class="bcph"><b>${esc(c.name)}</b></div></div><div><div class="eyebrow">Tarot card of the day</div><div class="tname">${esc(c.name)}</div><p><b>${esc(c.short)}</b></p><p>${esc(c.deep)}</p><p><span class="chip hard">shadow</span> ${esc(c.shadow)}</p><p><span class="chip good">asks</span> ${esc(c.ask)}</p><p class="note">Picked by where the Moon is today, so it changes about once a day.</p></div></div>`;
 }
 function allBox(key){
   const a=false;if(!a)return"";
@@ -2044,7 +2086,7 @@ function vChart(d,r){
   const days=[...Array(n)].map((_,i)=>{const dt=addDays(base,i);if(n>31)return lite(dt);const cd=calcDay(dt),cc=cd.auto.comb;return{...reading(cd),key:ymd(dt),date:dt,all:cc&&cc.sys?{...cc.sys,comb:{o:cc.o,m:cc.m,c:cc.c,s:cc.s,w:cc.w,b:cc.b,cr:cc.cr}}:null}});
   const long=n>31;
   const bars=days.map(y=>{const v=y[k];return `<button type="button" class="bar${y.key<TODAY?" past":""}${y.key===TODAY?" today":""}" data-k="${y.key}" aria-current="${y.key===d.key}" aria-label="${fmtD(y.date)}: ${K[k]} ${v}" title="${fmtD(y.date)}: ${v}"><div class="fill" style="height:${v/13*100}%;background:${col(v)}">${long?"":v}</div></button>`}).join("");
-  const dlabels=long?"":`<div class="dlabels" style="grid-template-columns:repeat(${n},minmax(28px,1fr));min-width:${n===7?0:620}px">${days.map(y=>`<span class="${y.key===TODAY?"t":""}${y.key===d.key?" sel":""}">${WD[y.date.getDay()].slice(0,2)}<br>${y.date.getDate()}${y.date.getDate()===1||y===days[0]?" "+MO[y.date.getMonth()]:""}</span>`).join("")}</div>`;
+  const dlabels=long?"":`<div class="dlabels" style="grid-template-columns:repeat(${n},minmax(28px,1fr));min-width:${n===7?0:Math.max(620,32*n-4)}px">${days.map(y=>`<span class="${y.key===TODAY?"t":""}${y.key===d.key?" sel":""}">${WD[y.date.getDay()].slice(0,2)}<br>${y.date.getDate()}${y.date.getDate()===1||y===days[0]?" "+MO[y.date.getMonth()]:""}</span>`).join("")}</div>`;
   const h=n===7?1:3;
   const pts=days.map((_,i)=>{const w=days.slice(Math.max(0,i-h),i+h+1),a=w.reduce((t,x)=>t+x[k],0)/w.length;return `${((i+0.5)/n*1000).toFixed(1)},${(100-a/13*100).toFixed(1)}`});
   const P2=pts.map(t=>t.split(",").map(Number));let dP=`M${P2[0][0]},${P2[0][1]}`;for(let i=0;i<P2.length-1;i++){const p0=P2[i-1]||P2[i],p1=P2[i],p2=P2[i+1],p3=P2[i+2]||p2;dP+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]},${p2[1]}`}
@@ -2053,7 +2095,7 @@ function vChart(d,r){
   const mlabels=long?`<div class="mlabels" style="grid-template-columns:repeat(${n},1fr)">${days.map(y=>`<span>${y.date.getDate()===1?MO[y.date.getMonth()]+(y.date.getMonth()===0?" "+y.date.getFullYear():""):""}</span>`).join("")}</div>`:"";
   return `  <h2>Ebb and Flow</h2>${spanTabs()}${sysTog()}
   <div class="chart-head"><h3>${K[k]}, ${SP[span]} from ${fmtS(base)} ${base.getFullYear()}</h3><div class="seg">${Object.keys(K).map(q=>`<button type="button" data-k="${q}" aria-pressed="${q===k}">${K[q]}</button>`).join("")}</div></div>
-  <div class="chart"><div class="bars${long?" thin":""}" style="grid-template-columns:repeat(${n},${long?"minmax(3px,1fr)":"minmax(28px,1fr)"});min-width:${long?Math.max(620,n*4):n===7?0:620}px"><div class="neutral"><span>7</span></div>${bars}${avgLine}${(()=>{const ti=days.findIndex(y=>y.key===TODAY);return ti<0?"":`<div style="position:absolute;top:0;bottom:0;left:${(ti+0.5)/n*100}%;border-left:2px solid var(--accent);pointer-events:none;z-index:3"><span style="position:absolute;top:2px;left:3px;font:500 .64rem var(--f-mono);background:var(--panel);padding:0 3px;border-radius:3px;color:var(--ink)">today</span></div>`})()}</div>${mlabels}${dlabels}</div>
+  <div class="chart"><div class="bars${long?" thin":""}" style="grid-template-columns:repeat(${n},${long?"minmax(3px,1fr)":"minmax(28px,1fr)"});min-width:${long?Math.max(620,n*4):n===7?0:Math.max(620,32*n-4)}px"><div class="neutral"><span>7</span></div>${bars}${avgLine}</div>${mlabels}${dlabels}</div>
   <p class="note">${long?"Thin bars are single days. ":""}Each coloured line is a ${n===7?"3":"7"}-day average, one per scoring system switched on (white = Combined). Bars follow ${SCORE_MODE==="comb"?"Combined":SYSN[SCORE_MODE]}; the dashed line marks 7 (neutral). Tap a bar to see that day.</p>
   <div class="legend"><span><i style="background:var(--lo)"></i>1–5 tough</span><span><i style="background:var(--mid)"></i>6–8 average</span><span><i style="background:var(--hi)"></i>9–10 good</span><span><i style="background:var(--hi2)"></i>11–13 strong</span></div>
   ${n>=14?(()=>{const s=days.slice().sort((a,b)=>b[k]-a[k]),li=a=>a.map(y=>`<li>${fmtD(y.date)} · <b>${y[k]}</b></li>`).join("");return `<details class="ctx"><summary>Best and worst 10 days (${K[k].toLowerCase()})</summary><div class="dd"><div class="do"><ul>${li(s.slice(0,10))}</ul></div><div class="dont"><ul>${li(s.slice(-10).reverse())}</ul></div></div></details>`})():""}
@@ -2126,7 +2168,7 @@ function vOverview(d,r){
       <h3 style="margin:10px 0 0;font-size:1.3rem">The slow lane</h3>
       ${(()=>{const q=runeOfDate(d.date),f=x=>fmtD(x).replace(/ \d{4}$/,"");return `<div style="display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel);font-size:1.05rem" class="slowbox"><div class="runebox">${runeChip(q.r,true)}</div><div><div class="eyebrow">Rune of these 15 days</div>${(()=>{const m=RUNE_MORE[q.r[0]]||[],t=(m[3]||"").replace("Good day to","Good time to").replace("Not a day to","Not a time to").replace(/^A ([^.]*?) day\./,"A $1 stretch.");return `<div style="font-weight:700;font-size:1.05rem">${q.r[0]}</div><div class="note" style="font-weight:600;color:var(--accent)">${RUNE_KW[q.r[0]]||""}</div><p style="margin:4px 0">${m[2]||q.r[2]}</p>${t?`<p style="margin:4px 0"><b>These 15 days:</b> ${t}</p>`:""}`})()}<p class="note">Half-month ${f(q.from)} – ${f(q.to)}. One rune per half-month, starting with Fehu on 29 June.</p></div></div>`})()}
       ${(()=>{const sl=norm(d.pos.Sun),c=cardOfDecan(Math.floor(sl/30),Math.floor((sl%30)/10));if(!c)return"";const left=Math.ceil((10-sl%10)/0.9856),from=Math.floor((sl%10)/0.9856),f=x=>fmtD(addDays(d.date,x)).replace(/ \d{4}$/,"");
-        return `<div class="tencard slowbox" style="display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel);font-size:1.05rem"><img src="cards/${c.suit.toLowerCase()}${String(c.num).padStart(2,"0")}.jpg" alt="${esc(c.name)}" style="width:78px;border-radius:5px;flex:none"><div><div class="eyebrow">Card of these ten days</div><div style="font-weight:700;font-size:1.05rem">${esc(c.name)}</div><p style="margin:4px 0"><b>${esc(c.short)}</b> ${esc(c.ask)}</p><p class="note">${f(-from)} – ${f(left-1)}. Ten days is one decan: each sign is split into three 10° slices, and the Sun moves about 1° a day.</p></div></div>`})()}
+        return `<div class="tencard slowbox" style="display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel);font-size:1.05rem"><img src="cards-art/${c.suit.toLowerCase()}${String(c.num).padStart(2,"0")}.png" alt="${esc(c.name)}" style="width:78px;border-radius:5px;flex:none"><div><div class="eyebrow">Card of these ten days</div><div style="font-weight:700;font-size:1.05rem">${esc(c.name)}</div><p style="margin:4px 0"><b>${esc(c.short)}</b> ${esc(c.ask)}</p><p style="margin:4px 0">${esc(c.deep)}</p>${decanNote(c)}<p class="note">${f(-from)} – ${f(left-1)}. Ten days is one decan: each sign is split into three 10° slices, and the Sun moves about 1° a day.</p></div></div>`})()}
 
     </div>
   </div>
@@ -2213,7 +2255,7 @@ function vTarot(d){
       ...(cards.length===3?[`${cards[1].c.name} sits between them: ${lcf(nd(cards[1].c.short))}.`]:[]),
       `Put together: ${lcf(nd(cards[0].c.ask))}, and ${lcf(cards[cards.length-1].c.ask)}`,
       `Greer reads the pair as one unit rather than two separate cards. Your family (every card that reduces to ${g.root}): ${fam.join(", ")}.`];
-  const card=(x,i)=>`<div class="tcard bc"><div class="bcimg"><img src="cards/${String(x.c.num).padStart(2,"0")}.jpg" alt="${esc(x.c.name)}, Rider-Waite-Smith" loading="lazy"><div class="bcph"><span class="mono">${romanNo(x.c.num)}</span><b>${esc(x.c.name)}</b></div></div>
+  const card=(x,i)=>`<div class="tcard bc"><div class="bcimg"><img src="cards-art/${String(x.c.num).padStart(2,"0")}.png" alt="${esc(x.c.name)}, Rider-Waite-Smith" loading="lazy"><div class="bcph"><span class="mono">${romanNo(x.c.num)}</span><b>${esc(x.c.name)}</b></div></div>
     <div><div class="eyebrow">${role(i)} · ${x.n===22?"22 / 0":x.n}</div><div class="tname">${esc(x.c.name)}</div><p class="note">${roleTxt(i)}</p>
     <p class="timg">${esc(x.c.img)}</p><p><b>${esc(x.c.short)}</b> ${esc(x.c.deep)}</p><p><span class="chip hard">shadow</span> ${esc(x.c.shadow)}</p><p><span class="chip good">asks</span> ${esc(x.c.ask)}</p></div></div>`;
   const sunDec=d&&cardOfDecan(Math.floor(norm(d.pos.Sun)/30),Math.floor((norm(d.pos.Sun)%30)/10));
@@ -2225,8 +2267,8 @@ function vTarot(d){
   <div class="bcgrid">${cards.map(card).join("")}</div>
   ${(()=>{const lp=lifePathNum(BIRTH),t=LP_TXT[lp.n];return `<div class="tcard"><div class="eyebrow">Numerology · Life Path</div><div class="tname">Life Path ${lp.n}</div><p class="note mono">${lp.steps.join(" → ")}</p><p><b>${cap(t[0])}.</b> Shadow: ${t[1]}.</p><p class="note">${lp.root===g.root?`Same root as your soul card, ${majorNo(g.root).name} (${g.root}): both are the birth date reduced to one number.`:""}${lp.n>9?` As a master number it's kept as ${lp.n} instead of reduced to ${lp.root}.`:""}</p></div>`})()}
   <div class="tcard"><div class="eyebrow">What they mean together</div>${tog.map(t=>`<p>${esc(t)}</p>`).join("")}</div>
-  ${sunDec?`<h3>Card of the current ten days</h3><div class="bcgrid"><div class="tcard bc"><div class="bcimg">${!sunDec.court&&sunDec.num>=2&&sunDec.num<=10?`<img src="cards/${sunDec.suit.toLowerCase()}${String(sunDec.num).padStart(2,"0")}.jpg" alt="${esc(sunDec.name)}, Rider-Waite-Smith" loading="lazy">`:""}<div class="bcph"><b>${esc(sunDec.name)}</b></div></div>
-    <div><div class="tname">${esc(sunDec.name)}</div><p><b>${esc(sunDec.short)}</b> ${esc(sunDec.deep)}</p><p><span class="chip hard">shadow</span> ${esc(sunDec.shadow)}</p><p><span class="chip good">asks</span> ${esc(sunDec.ask)}</p></div></div></div>`:""}
+  ${sunDec?`<h3>Card of the current ten days</h3><div class="bcgrid"><div class="tcard bc"><div class="bcimg">${!sunDec.court&&sunDec.num>=2&&sunDec.num<=10?`<img src="cards-art/${sunDec.suit.toLowerCase()}${String(sunDec.num).padStart(2,"0")}.png" alt="${esc(sunDec.name)}, Rider-Waite-Smith" loading="lazy">`:""}<div class="bcph"><b>${esc(sunDec.name)}</b></div></div>
+    <div><div class="tname">${esc(sunDec.name)}</div><p><b>${esc(sunDec.short)}</b> ${esc(sunDec.deep)}</p><p><span class="chip hard">shadow</span> ${esc(sunDec.shadow)}</p><p><span class="chip good">asks</span> ${esc(sunDec.ask)}</p>${decanNote(sunDec)}</div></div></div>`:""}
   ${ctx("How birth cards work","Mary K. Greer's method: add day, month and full year, then add the digits until the number is 22 or less. That number is the personality card; adding its digits gives the soul card. A total of 22 is the Fool, paired with the Emperor (2 + 2 = 4). A total of 19 gives three cards (Sun, Wheel of Fortune, Magician); a total of 9 or less gives a single card.","Only the birth date is used, so the birth time doesn't matter. The 'together' reading is built from the card meanings, not hand-written. Card meanings are from general knowledge.")}`;
 }
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.closest(".bcimg"))t.closest(".bcimg").classList.add("noimg")},true);
@@ -2272,9 +2314,38 @@ document.getElementById("todaybtn").onclick=()=>{selKey=TODAY;go(addDays(fromYmd
 function checkToday(){const t=ymd(new Date());if(t!==TODAY){const wasToday=selKey===TODAY;TODAY=t;if(wasToday)selKey=t;go(addDays(fromYmd(wasToday?t:selKey),-7),true)}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkToday()});addEventListener("focus",checkToday);addEventListener("pageshow",checkToday);setInterval(checkToday,60000);
 document.getElementById("datein").onchange=e=>{if(e.target.value){const d=fromYmd(e.target.value);if(d.getFullYear()>=1900&&d.getFullYear()<=2100){selKey=e.target.value;go(addDays(d,-7),true)}}};
-function runesHtml(){return `<h3>Your runes</h3><div class="list">${[["Birth rune (your half-month)",runeOfDate(new Date(ACTIVE.y,ACTIVE.mo-1,ACTIVE.d)).r],["Moon rune",runeOfLon(NATAL.Moon)]].concat(NATAL.Asc!==undefined?[["Rising rune",runeOfLon(NATAL.Asc)]]:[]).map(([lab,r])=>`<div class="item key" style="display:flex;gap:12px;align-items:center">${runeChip(r)}<div><div class="t">${lab}: ${r[0]}</div><div class="s">${r[2]}</div></div></div>`).join("")}</div>`}
+const RUNE_DEEP={
+Fehu:"Fehu is cattle, the first rune of the set and wealth in its oldest sense: the herd you can move, trade and breed from. It asks you to let resources flow. For you it means money, time and effort work best when they circulate: earned, spent on what matters, and shared rather than piled up.",
+Ur:"Ur is the wild aurochs: raw strength, stamina and the will of the body. It isn't gentle and isn't meant to be tamed by sitting still. It points at physical health and capacity, and at channelling strong energy into real work instead of letting it stew.",
+Thurisaz:"Thurisaz is the thorn, a giant's force that breaks through and holds the line. It protects, but it can also hurt the one holding it. It is about boundaries and defending what is yours, with the reminder to aim the sharpness at obstacles, not at people you need.",
+Ansuz:"Ansuz is the god's mouth: speech, message and wisdom passed on. It is the rune of words that land, of teaching and of listening well. It means communication is a strength, and that clear, honest words and attentive listening do more than force.",
+Raido:"Raido is the ride, the journey and the right order of steps. It governs travel, plans set in motion and the rhythm that keeps a project moving. It says progress comes from a good route and a steady pace, and that a journey begun in order usually arrives.",
+Kenaz:"Kenaz is the torch: craft, skill and the insight that comes from seeing how a thing works. It lights the way to making well. It favours learning by doing, hands-on work, and clear sight into problems others only feel.",
+Gebo:"Gebo is the gift and the exchange that keeps both sides whole: partnership, generosity and reciprocity. It marks relationships where giving and receiving stay in balance, and warns against both hoarding and being used.",
+Wunjo:"Wunjo is joy: harmony, belonging and things fitting together. It is the rune of being among your people and enjoying what is working. It suggests connection and celebration are part of the work, not extras to it.",
+Hagall:"Hagall is hail, the sudden disruption that flattens a field and so clears it for new growth. It arrives uninvited and reshapes plans. Some losses make room, and the useful response is to clear the ground and replant rather than fight the storm.",
+Naud:"Naud is need: constraint, friction and the pressure that forces a real solution. It is hard to love but teaches what matters. It means working inside limits, finding the actual priority, and treating scarcity as information rather than only as a wound.",
+Isa:"Isa is ice: stillness, pause and holding steady. Ice preserves as well as freezes. It asks for patience and the nerve to stop pushing, letting things settle until the thaw shows what is ready to move.",
+Jera:"Jera is the harvest and the turn of the year: cycles, patience and reward in its season, not before. It confirms that steady, long effort pays off, and that gathering in what has been sown is a real and needed part of life.",
+Eihwaz:"Eihwaz is the yew, an evergreen that lasts through the hardest season and is tied to death and renewal. It is endurance and protection through endings. It means staying with what is hard, and accepting that some things must end so something durable can grow.",
+Perthro:"Perthro is the lot-cup, the dice cup of chance, mystery and what is hidden. It is the rune of fate and play, of things you cannot plan. It invites openness to surprise, small chances taken, and not over-planning what is simply unknown.",
+Algiz:"Algiz is the elk, or the reaching arm: protection and a line upward toward something higher. It is instinct, shelter and the link between the self and what is greater. It counsels trusting your gut about who and what to keep close, and looking after yourself and yours.",
+Sól:"Sól is the sun: clarity, success, health and wholeness. It is the rune of being seen and of energy that shows the way. It points at a time when acting on what you know brings visible results, and when your own light is strong enough to share.",
+Tiwaz:"Tiwaz is the rune of the god Tyr: courage, justice and the willingness to sacrifice for what is right. It is honest action and fair dealing. It asks you to stand up for what is fair even when it costs something small, because that cost is what gives the stand its meaning.",
+Bjarkan:"Bjarkan is the birch, one of the first trees to colonise bare ground. It is birth, growth and the nurture a new thing needs. It favours starting small, tending carefully, and the gentle steady growth that home, care and new beginnings require.",
+Ehwaz:"Ehwaz is the horse: trust, partnership and moving forward together. It is teamwork built on reliability. It points at progress that comes through trusted people, moving in step rather than alone, and treating a shared path as a strength.",
+Mannaz:"Mannaz is the human being: the self in relation to others and to the community. It is about how we see ourselves and how we fit among people. It invites honest self-reflection and a sense of belonging to something larger than the individual.",
+Laguz:"Laguz is water: flow, intuition, emotion and the unconscious, the lake, river and dream. It trusts the feeling sense, the gut and dreams, and reminds that rest and emotional movement are part of how things get done.",
+Ingwaz:"Ingwaz is the seed, linked to the god Ing: inner growth, gestation and potential held before it opens. It is things brewing in the dark. It says finish one stage before rushing the next, and let what is forming take the time it needs.",
+Odal:"Odal is heritage: home, roots, land and what is inherited and passed on. It is belonging rooted in place and in old knowledge. It highlights home and family, the value of what you carry from before, and what you want to hand on.",
+Dagaz:"Dagaz is dawn: breakthrough, sudden clarity and the turn from dark to light. It is change that clicks into place. It marks a turning point, a moment when things can suddenly make sense, and an invitation to be ready to change course when the light comes."
+};
+const SIGN_KW=["Aries: starting, courage and quick action","Taurus: staying power, the senses and steady building","Gemini: ideas, talk, curiosity and many connections","Cancer: home, feeling, protection and memory","Leo: warmth, pride, creativity and being seen","Virgo: detail, health, work and useful service","Libra: balance, partnership, fairness and beauty","Scorpio: depth, intensity, desire and change","Sagittarius: meaning, travel, faith and big pictures","Capricorn: structure, ambition, duty and long-term results","Aquarius: the group, invention, freedom and detachment","Pisces: imagination, compassion, dissolving edges and dreams"];
+function decanNote(c){if(!c||!c.astro||c.astro.k!=="decan")return"";const si=c.astro.sign,di=c.astro.dec,lo=si*30+di*10;return `<p style="margin:4px 0"><b>The sky behind it:</b> ${c.name} comes from the ${ORD[di]} ten degrees of ${SIGNS[si]} (${lo%30}–${lo%30+10}°), ruled by ${DEC_RULER[si*3+di]}. ${SIGN_KW[si]}. The ${ORD[di]} decan adds ${["the most direct part","the most personal part","the most reflective part"][di]} of that to the card.</p>`}
+function birthRuneTogether(){const b=runeOfDate(new Date(ACTIVE.y,ACTIVE.mo-1,ACTIVE.d)).r,m=runeOfLon(NATAL.Moon);return `<div class="tcard"><div class="eyebrow">What your runes mean together</div><p>Your birth rune ${b[0]} brings ${RUNE_KW[b[0]].toLowerCase()} into who you are. Your Moon rune ${m[0]} brings ${RUNE_KW[m[0]].toLowerCase()} into how you react. ${b[0]===m[0]?"Both runes are the same, so the theme and the reaction point the same way.":"Read together, the birth rune sets what you have to work with, and the Moon rune shows the style you bring to it."}</p></div>`}
+function runesHtml(){return `<h3>Your runes</h3><div class="list">${[["Birth rune (your half-month)",runeOfDate(new Date(ACTIVE.y,ACTIVE.mo-1,ACTIVE.d)).r],["Moon rune",runeOfLon(NATAL.Moon)]].concat(NATAL.Asc!==undefined?[["Rising rune",runeOfLon(NATAL.Asc)]]:[]).map(([lab,r])=>`<div class="item key" style="display:flex;gap:12px;align-items:center">${runeChip(r)}<div><div class="t">${lab}: ${r[0]}</div><div class="s">${r[2]}</div><p style="margin:6px 0 0">${RUNE_DEEP[r[0]]||""}</p></div></div>`).join("")}${birthRuneTogether()}</div>`}
 function lifeStrip(){const {greerCards,majorNo,BIRTH}=ORK,g=greerCards(BIRTH),ch=g.chain.length>2?[g.chain[0],g.chain[g.chain.length-1]]:g.chain,br=runeOfDate(new Date(ACTIVE.y,ACTIVE.mo-1,ACTIVE.d)).r;
-  return `<div class="lpstrip">${ch.map(n=>{const c=majorNo(n);return `<span class="bc"><img src="cards/${String(c.num).padStart(2,"0")}.jpg" alt="${esc(c.name)}"><span><span class="eyebrow">Birth card</span><br><b>${esc(c.name)}</b></span></span>`}).join("")}<span class="bc">${runeChip(br,true)}<span><span class="eyebrow">Birth rune</span><br><b>${br[0]}</b></span></span></div>`}
+  return `<div class="lpstrip">${ch.map(n=>{const c=majorNo(n);return `<span class="bc"><img src="cards-art/${String(c.num).padStart(2,"0")}.png" alt="${esc(c.name)}"><span><span class="eyebrow">Birth card</span><br><b>${esc(c.name)}</b></span></span>`}).join("")}<span class="bc">${runeChip(br,true)}<span><span class="eyebrow">Birth rune</span><br><b>${br[0]}</b></span></span></div>`}
 if(window.ORK&&ORK.ok){document.getElementById("lifeBox").innerHTML=ORK.lifePath("","");document.getElementById("chartsBody").innerHTML=ORK.chartsPanel();ORK.wireCharts()}else{document.getElementById("lifeFold").hidden=true;document.getElementById("chartBox").hidden=true}
 const SYSTOG_T=`<div style="margin:6px 0 10px"><span class="wtog" role="group" aria-label="Scoring">Scoring: <label style="color:var(--sys-W);font-weight:600"><input type="checkbox" name="smode" value="W" style="accent-color:var(--sys-W)"> Western</label> <label style="color:var(--sys-C);font-weight:600"><input type="checkbox" name="smode" value="C" style="accent-color:var(--sys-C)"> Chinese</label> <label style="color:var(--sys-H);font-weight:600"><input type="checkbox" name="smode" value="H" style="accent-color:var(--sys-H)"> Human Design</label> <label style="color:var(--sys-G);font-weight:600"><input type="checkbox" name="smode" value="G" style="accent-color:var(--sys-G)"> Gene Keys</label> <label style="background:#3a3652;color:#fff;padding:1px 7px;border-radius:5px;font-weight:600"><input type="checkbox" name="smode" value="comb" style="accent-color:var(--sys-comb)"> Combined</label></span></div>`;
 const sysTog=()=>SYSTOG_T.replace(/value="(\w+)"/g,(m,v)=>m+(SCORE_ON.includes(v)?" checked":""));
@@ -2283,18 +2354,243 @@ document.addEventListener("change",e=>{const x=e.target;if(!x||!x.matches||!x.ma
   SCORE_MODE=SCORE_ON.includes("comb")?"comb":x.checked?v:(SCORE_ON[SCORE_ON.length-1]||"comb");
   try{localStorage.setItem("orkScoreOn",JSON.stringify(SCORE_ON));localStorage.setItem("orkScoreMode",SCORE_MODE)}catch(e){}LITE.clear();for(const kk in lcache)delete lcache[kk];for(const kk in KD_CACHE)delete KD_CACHE[kk];renderTimeline();render();try{if(typeof renderLong==="function"&&document.getElementById("lvBody"))renderLong()}catch(e){};syncSm()});
 
-/* ===== Colour schemes ===== */
+/* ===== Folktek colour picker 0.1.4 (Rainbow Sun), inlined from rainbow-sun.js ===== */
+(function (root) {
+  "use strict";
+
+  const VERSION = "0.1.4";
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  // ---- The star (coordinates in the star's own units, -205 to 205) ----
+  // Rays, clockwise from the top: [hue, saturation, lightness] of the colour each ray gives.
+  const RAYS = [[0, 100, 47], [32, 100, 48], [50, 100, 49], [123, 62, 49], [223, 92, 47], [223, 92, 47], [264, 88, 33], [325, 100, 46]];
+  const RAY_FILLS = ["#ee0000", "#f58000", "#fad200", "#30c838", "#0a46e6", "#0a46e6", "#4b0a9b", "#ec0090"];
+  const RAY_PATHS = [
+    "M0.0,-200.0 24.0,-107.0 -24.0,-107.0Z", "M141.4,-141.4 92.6,-58.7 58.7,-92.6Z",
+    "M200.0,-0.0 107.0,24.0 107.0,-24.0Z", "M141.4,141.4 58.7,92.6 92.6,58.7Z",
+    "M0.0,200.0 -24.0,107.0 24.0,107.0Z", "M-141.4,141.4 -92.6,58.7 -58.7,92.6Z",
+    "M-200.0,0.0 -107.0,-24.0 -107.0,24.0Z", "M-141.4,-141.4 -58.7,-92.6 -92.6,-58.7Z",
+  ];
+  // Centre circles: red, green, blue. [cx, cy, r, fill]
+  const CIRCLES = [[0, -36, 58, "#ee0000"], [-38, 24, 56, "#30c838"], [38, 24, 56, "#0030ee"]];
+  const OVERLAP = { rg: [43, 87, 58], rb: [300, 85, 56], gb: [190, 88, 57] };   // yellow, magenta, cyan
+  const ALONE = [[0, 100, 47], [123, 62, 49], [226, 100, 47]];                  // red, green, blue
+  const SLIDER = { s: 90, l: 52 };                                              // saturation and lightness the slider gives
+  const GREY_BASE = { h: 0, s: 0, l: 0 };                                       // greys slider starts at black
+  const GREY_START = 50;                                                        // and rests at mid grey
+  const DEFAULT_HUE = 339;                                                      // where the slider rests when nothing is picked
+
+  // What is under a point. Returns [h, s, l] for a colour, null for the white centre (= back to the default),
+  // undefined for nothing.
+  function colourAt(x, y) {
+    const [r, g, b] = CIRCLES.map(([cx, cy, cr]) => Math.hypot(x - cx, y - cy) <= cr);
+    if (r || g || b) {
+      if (r && g && b) return null;
+      if (r && g) return OVERLAP.rg;
+      if (r && b) return OVERLAP.rb;
+      if (g && b) return OVERLAP.gb;
+      return r ? ALONE[0] : g ? ALONE[1] : ALONE[2];
+    }
+    const d = Math.hypot(x, y);
+    if (d < 104 || d > 205) return undefined;
+    const ang = (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360;   // 0 = top, clockwise
+    const i = Math.round(ang / 45) % 8;
+    const off = Math.abs(((ang - i * 45 + 540) % 360) - 180);       // distance from the ray's axis
+    return off <= 15 ? RAYS[i] : undefined;
+  }
+
+  function hslToRgb(h, s, l) {
+    s /= 100; l /= 100;
+    const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+    return [0, 8, 4].map((n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))));
+  }
+
+  // Text colour that reads best on a button of this colour: dark or white.
+  function textFor(a) {
+    const [r, g, b] = hslToRgb(a.h, a.s, a.l).map((c) => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return (L + 0.05) / 0.056 > 1.05 / (L + 0.05) ? "#121014" : "#ffffff";
+  }
+
+  const asColour = (c) => c ? { h: c[0], s: c[1], l: c[2] } : null;
+
+  // A colour is {h, s, l} (hue 0-359, saturation 0-100, lightness 0-100) or null for "the page's own default".
+  function valid(a) {
+    if (a === null) return true;
+    if (!a || typeof a !== "object") return false;
+    const ok = (v, max) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= max;
+    return Object.keys(a).sort().join() === "h,l,s" && ok(a.h, 359) && ok(a.s, 100) && ok(a.l, 100);
+  }
+
+  // ---- Drawing ----
+  let counter = 0;
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(SVG_NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function drawStar(svg) {
+    const n = ++counter;
+    RAY_PATHS.forEach((d, i) => el("path", { d, fill: RAY_FILLS[i] }, svg));
+    const iso = el("g", { class: "fkcp-iso" }, svg);
+    CIRCLES.forEach(([cx, cy, r, fill]) => el("circle", { class: "fkcp-scr", cx, cy, r, fill }, iso));
+    const cpR = el("clipPath", { id: `fkcp-r-${n}` }, svg), cpG = el("clipPath", { id: `fkcp-g-${n}` }, svg);
+    el("circle", { cx: CIRCLES[0][0], cy: CIRCLES[0][1], r: CIRCLES[0][2] }, cpR);
+    el("circle", { cx: CIRCLES[1][0], cy: CIRCLES[1][1], r: CIRCLES[1][2] }, cpG);
+    const outer = el("g", { "clip-path": `url(#fkcp-r-${n})` }, svg);
+    const inner = el("g", { "clip-path": `url(#fkcp-g-${n})` }, outer);
+    el("circle", { cx: CIRCLES[2][0], cy: CIRCLES[2][1], r: CIRCLES[2][2], fill: "#ffffff" }, inner);
+  }
+  function makeSvg(cls) {
+    const svg = el("svg", { viewBox: "-205 -205 410 410" });
+    if (cls) svg.setAttribute("class", cls);
+    drawStar(svg);
+    return svg;
+  }
+  function html(tag, cls, parent, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  // ---- The picker ----
+  function create(mount, options) {
+    const o = options || {};
+    const target = o.target || document.documentElement;
+    const texts = Object.assign({
+      button: "Sun spectrum",
+      big: "Colour star. Point at it and click, or use the left and right arrow keys.",
+      title: "",
+      reset: "Reset",
+      tint: "Lighter, up to white. After the white centre: black to white.",
+    }, o.texts || {});
+    if (o.value !== undefined && !valid(o.value)) throw new Error("rainbow-sun: value must be null or {h, s, l}");
+    let kept = o.value || null, base = kept, open = false;   // base = the colour before the lighten slider
+    const id = `fkcp-${++counter}`;
+
+    mount.classList.add("fkcp");
+    mount.textContent = "";
+    if (typeof o.label === "string" && o.label) html("label", "fkcp-label", mount, o.label).setAttribute("for", `${id}-btn`);
+    const btn = html("button", "fkcp-btn", mount);
+    btn.type = "button"; btn.id = `${id}-btn`;
+    btn.setAttribute("aria-label", texts.button); btn.title = texts.button; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", `${id}-pop`);
+    btn.appendChild(makeSvg()).setAttribute("aria-hidden", "true");
+    const pop = html("div", "fkcp-pop", mount);
+    pop.id = `${id}-pop`; pop.hidden = true;
+    if (texts.title) html("p", "fkcp-title", pop, texts.title);
+    const big = makeSvg("fkcp-big");
+    big.setAttribute("tabindex", "0"); big.setAttribute("role", "img"); big.setAttribute("aria-label", texts.big);
+    pop.appendChild(big);
+    const tint = html("input", "fkcp-slider fkcp-tint", pop);
+    tint.type = "range"; tint.min = "0"; tint.max = "100"; tint.step = "1"; tint.value = "0";
+    tint.setAttribute("aria-label", texts.tint);
+    const reset = html("button", "fkcp-reset", pop, texts.reset);
+    reset.type = "button";
+
+    function apply(a) {
+      if (!a) {
+        target.classList.remove("fkcp-picked");
+      } else {
+        target.style.setProperty("--fkcp-h", String(a.h));
+        target.style.setProperty("--fkcp-s", a.s + "%");
+        target.style.setProperty("--fkcp-l", a.l + "%");
+        target.style.setProperty("--fkcp-fg", textFor(a));
+        target.classList.add("fkcp-picked");
+      }
+    }
+    const baseOrDefault = () => base || { h: DEFAULT_HUE, s: SLIDER.s, l: SLIDER.l };
+    // Lighten slider: left = the base colour, right = white (lightness goes from the base up to 100).
+    const lighter = (b, pct) => ({ h: b.h, s: b.s, l: Math.round(b.l + (100 - b.l) * pct / 100) });
+    function paintTint() {
+      const b = baseOrDefault();
+      tint.style.setProperty("--fkcp-bh", String(b.h));
+      tint.style.setProperty("--fkcp-bs", b.s + "%");
+      tint.style.setProperty("--fkcp-bl", b.l + "%");
+    }
+    // The white centre: the slider turns into greys, black on the left to white on the right.
+    function greys() {
+      base = GREY_BASE; tint.value = String(GREY_START); paintTint();
+      kept = { h: 0, s: 0, l: GREY_START }; apply(kept);
+      if (o.onChange) o.onChange(kept);
+    }
+    function keep(a, silent, fromTint) {
+      kept = a; apply(a);
+      if (!fromTint) { base = a; tint.value = "0"; paintTint(); }
+      if (!silent && o.onChange) o.onChange(a);
+    }
+    function preview(a) { apply(a); if (o.onPreview) o.onPreview(a); }
+    function setOpen(v) {
+      open = v; pop.hidden = !v;
+      btn.setAttribute("aria-expanded", String(v));
+      if (v) {                                    // opens upward; goes below when there is no room above
+        pop.classList.remove("fkcp-below");
+        const r = mount.getBoundingClientRect(), h = pop.getBoundingClientRect().height + 8;
+        if (r.top < h && (window.innerHeight - r.bottom) > r.top) pop.classList.add("fkcp-below");
+      }
+      if (!v) preview(kept);                      // drop any hover preview
+    }
+    function point(ev) {
+      const pt = big.createSVGPoint();
+      pt.x = ev.clientX; pt.y = ev.clientY;
+      const m = big.getScreenCTM();
+      return m ? pt.matrixTransform(m.inverse()) : { x: 9999, y: 9999 };
+    }
+
+    btn.addEventListener("click", () => setOpen(!open));
+    big.addEventListener("pointermove", (ev) => {
+      const p = point(ev), c = colourAt(p.x, p.y);
+      preview(c === undefined ? kept : c === null ? { h: 0, s: 0, l: GREY_START } : asColour(c));
+    });
+    big.addEventListener("pointerleave", () => preview(kept));
+    big.addEventListener("click", (ev) => {
+      const p = point(ev), c = colourAt(p.x, p.y);
+      if (c === undefined) { setOpen(false); return; }       // empty background: the colour on show is picked, window closes
+      if (c === null) { greys(); return; }                   // white centre: greys
+      keep(asColour(c));                                     // the pop-up stays open for the slider; clicking away closes it
+    });
+    tint.addEventListener("input", () => { const pct = Number(tint.value); keep(pct === 0 ? base : lighter(baseOrDefault(), pct), false, true); });
+    big.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        const cur = kept || { h: DEFAULT_HUE, s: SLIDER.s, l: SLIDER.l };
+        keep({ h: ((cur.h + (ev.key === "ArrowRight" ? 15 : -15)) % 360 + 360) % 360, s: cur.s, l: cur.l });
+      } else if (ev.key === "Escape") { setOpen(false); btn.focus(); }
+    });
+    pop.addEventListener("click", (ev) => { if (ev.target === pop || ev.target.classList.contains("fkcp-title")) setOpen(false); });   // background of the form
+    reset.addEventListener("click", () => { keep(null); setOpen(false); });
+    const onDocClick = (ev) => { if (open && !mount.contains(ev.target)) setOpen(false); };
+    const onDocKey = (ev) => { if (ev.key === "Escape" && open) setOpen(false); };
+    document.addEventListener("click", onDocClick);
+    document.addEventListener("keydown", onDocKey);
+
+    keep(kept, true);
+    return {
+      element: mount,
+      get: () => kept,
+      set: (a) => { if (!valid(a)) throw new Error("rainbow-sun: value must be null or {h, s, l}"); keep(a, true); },
+      open: () => setOpen(true),
+      close: () => setOpen(false),
+      destroy: () => {
+        document.removeEventListener("click", onDocClick); document.removeEventListener("keydown", onDocKey);
+        apply(null); mount.textContent = ""; mount.classList.remove("fkcp");
+      },
+    };
+  }
+
+  const api = { version: VERSION, create, colourAt, textFor, hslToRgb, valid, RAYS, CIRCLES };
+  root.FolktekColourPicker = api;
+})(window);
+
+/* ===== Colour: Rainbow Sun picker mount ===== */
 (function(){
-  const PAL=[["orig","Original",["#3B2F8F","#A0308F","#E8A800"]],["fire","Fire",["#c2304f","#ff7aa3","#f7ecef"]],["earth","Earth",["#2f6b45","#9fcf8a","#ecefe6"]],["air","Air",["#6a8fc4","#3b6fd1","#eef3f7"]],["water","Water",["#1f7a8c","#4fc3d4","#e6f0f0"]],["ether","Ether",["#7d5fc4","#b98cff","#f0edf6"]]];
-  const box=document.getElementById("palettes");if(!box)return;
-  const MEM={},get=(k,d)=>{if(k in MEM)return MEM[k];try{return localStorage.getItem(k)||d}catch(e){return d}};
-  const apply=()=>{const p=get("orakel-pal","orig"),m=get("orakel-mode","auto"),dk=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches),r=document.documentElement;
-    if(p==="orig"){if(m==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",m)}else r.setAttribute("data-theme",p+"-"+(dk?"dark":"light"));draw()};
-  const draw=()=>{const p=get("orakel-pal","orig"),m=get("orakel-mode","auto");
-    box.innerHTML=PAL.map(([id,nm,c])=>`<button type="button" data-pal="${id}" aria-pressed="${id===p}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join("")}</span>${nm}</button>`).join("")+`<span class="modes">${["auto","light","dark"].map(x=>`<button type="button" data-mode="${x}" aria-pressed="${x===m}">${x[0].toUpperCase()+x.slice(1)}</button>`).join("")}</span>`;
-    box.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>{MEM["orakel-pal"]=b.dataset.pal;try{localStorage.setItem("orakel-pal",b.dataset.pal)}catch(e){}apply()});
-    box.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{MEM["orakel-mode"]=b.dataset.mode;try{localStorage.setItem("orakel-mode",b.dataset.mode)}catch(e){}apply()})};
-  draw();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",apply)}catch(e){}
+  const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+  let sun=null;try{sun=JSON.parse(get("orakel-sun","null"))}catch(e){sun=null}
+  if(window.FolktekColourPicker&&document.getElementById("sunpick")){
+    window.FolktekColourPicker.create(document.getElementById("sunpick"),{value:sun,texts:{button:"Sun spectrum",big:"Colour star. Point at it and click, or use the left and right arrow keys.",reset:"Reset",tint:"Lighter, up to white. After the white centre: black to white."},onChange:c=>{try{localStorage.setItem("orakel-sun",JSON.stringify(c))}catch(e){}}});
+  }
 })();
 renderTimeline();render();
 /* ===== Long view: months and years ===== */
@@ -2456,13 +2752,4 @@ document.querySelectorAll("#lvK button").forEach(b=>b.onclick=()=>{lvK=b.dataset
 })();
 </script>
 
-<script>
-(function(){
-const RS=["023_041","025_043","026_045","027_047","028_049","029_051","030_053","031_055","032_057","033_059","034_061","035_063","036_065","037_067","038_069","039_071","040_073","041_075","042_077","043_079","044_081","045_083","048_090","049_091","050_092","051_093","052_094","053_095","054_096","055_097","056_098","057_099","058_100","059_101","060_102","061_103","063_107","064_108","065_109","066_110","067_111","068_112","069_113","070_114","071_115","072_116","073_117","074_118","075_119","076_120","078_124","079_125","080_126","081_127","082_128","083_129","084_130","085_131","086_132","087_133","088_134","089_135","090_136","091_137","093_141","094_142","095_143","096_144","097_145","098_146","099_147","100_148","101_149","102_150","103_151","104_152","105_153","106_154"];
-const BASE={Wands:22,Pentacles:36,Swords:50,Cups:64};
-function fixImgs(){document.querySelectorAll('img').forEach(img=>{const s=img.getAttribute('src')||'';const m=s.match(/^cards\/([a-z]*)(\d+)\.jpg$/i);if(!m)return;const w=m[1].toLowerCase();const suit=w?w.charAt(0).toUpperCase()+w.slice(1):'';const num=parseInt(m[2],10);const i=suit?BASE[suit]+num-1:num;const f=RS[i];if(f)img.setAttribute('src','cards-restyled/image_'+f.replace('_','_page_')+'.png')})}
-fixImgs();
-new MutationObserver(fixImgs).observe(document.body,{childList:true,subtree:true});
-})();
-</script>
 </body></html>
