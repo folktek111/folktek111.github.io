@@ -2,7 +2,7 @@
 <!--
 Made by: Claude
 Model: Claude Sonnet 5.5
-Version: 0.1.4
+Version: 0.1.5
 Created: 2026-11-25 19:49 UTC (updated 2026-11-25 20:50 UTC)
 About: Celestial Archive Live (public build: no personal chart text, nobody's birth data built in; visitors enter their own). Rainbow Sun colour star in the footer, art-only tarot cards from cards-art/, and a visible explanation above each system in Cosmic Paperwork.
 Prompt: (0.1.4) Colour picker pop-up gets a black background (central picker 0.1.4); make the Sól rune stone match the others. (Live build) Same as Celestial Archive but reset, with no personal data. (0.1.3) Put the inscribed rune stones back (stone/runes/). (0.1.2) Make the Ebb and Flow month lines run through the whole month. (0.1.1) Copy the test content over Celestial Archive; in Ebb and Flow remove the purple "today" line and give the real today a white border; show version number and timestamp.
@@ -2735,7 +2735,7 @@ document.querySelectorAll("#lvK button").forEach(b=>b.onclick=()=>{lvK=b.dataset
     $("pfX").onclick=()=>{box.hidden=true};
     const res=$("pfR");
     $("pfC").oninput=e=>{const q=fold(e.target.value.trim());if(q.length<2){res.hidden=true;return}
-      loadC().then(C=>{const raw=e.target.value.trim().toLowerCase();let out=[];for(const c of C.c){if(fold(c[0]).startsWith(q)){out.push(c);if(out.length>=60)break}}out=out.filter(c=>c[0].toLowerCase().startsWith(raw)).concat(out.filter(c=>!c[0].toLowerCase().startsWith(raw))).slice(0,25);
+      loadC().then(C=>{const raw=e.target.value.trim().toLowerCase();let out=[];for(const c of C.c){if(fold(c[0]).startsWith(q)){out.push(c);if(out.length>=60)break}}const land=q.length>=3?C.c.filter(c=>!out.includes(c)&&fold(cn(c[1])).startsWith(q)).slice(0,60):[];out=out.filter(c=>c[0].toLowerCase().startsWith(raw)).concat(out.filter(c=>!c[0].toLowerCase().startsWith(raw))).slice(0,25).concat(land);
         res.hidden=!out.length;res.innerHTML=out.map((c,i)=>`<button type="button" data-i="${i}">${esc(c[0])}, ${esc(cn(c[1]))}${/^[A-Z]+$/.test(c[2])?" ("+esc(c[2])+")":""}</button>`).join("");
         res.querySelectorAll("button").forEach(b=>b.onclick=()=>{const c=out[+b.dataset.i];pick={name:`${c[0]}, ${cn(c[1])}`,cc:c[1],lat:c[3],lon:c[4],tz:C.tz[c[5]]};$("pfC").value=pick.name;res.hidden=true;$("pfPicked").textContent=`${pick.lat}°, ${pick.lon}° · ${pick.tz}`})})
       .catch(()=>{res.hidden=false;res.innerHTML='<p class="note" style="padding:6px 10px">Couldn\'t load the city list. Pick Coordinates instead.</p>'})};
