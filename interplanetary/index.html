@@ -1300,7 +1300,8 @@ if (typeof module !== 'undefined') module.exports = OR;
   }
   $('pTown').oninput = function () { var box = $('pTownRes'), raw = this.value.trim(), q = foldTxt(raw); townPick = null; if (q.length < 2) { box.hidden = true; return; }
     loadCities().then(function (C) { var out = []; for (var i = 0; i < C.c.length && out.length < 60; i++) if (foldTxt(C.c[i][0]).indexOf(q) === 0) out.push(C.c[i]);
-      out = out.slice(0, 25); box.hidden = !out.length;
+      var land = q.length >= 3 ? C.c.filter(function (c) { return out.indexOf(c) < 0 && foldTxt(regionName(c[1])).indexOf(q) === 0; }).slice(0, 60) : [];
+      out = out.slice(0, 25).concat(land); box.hidden = !out.length;
       box.innerHTML = out.map(function (c, i) { return '<button type="button" data-i="' + i + '" style="display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px;cursor:pointer;color:inherit;font:inherit">' + esc(c[0]) + ', ' + esc(regionName(c[1])) + (/^[A-Z]+$/.test(c[2]) ? ' (' + esc(c[2]) + ')' : '') + '</button>'; }).join('');
       Array.prototype.forEach.call(box.querySelectorAll('button'), function (bt) { bt.onclick = function () { var c = out[+bt.dataset.i]; townPick = { name: c[0] + ', ' + regionName(c[1]), lat: c[3], lon: c[4], tz: C.tz[c[5]] }; $('pTown').value = townPick.name; box.hidden = true; }; });
     }).catch(function () { box.hidden = false; box.innerHTML = '<span style="display:block;padding:6px 10px">Couldn\u2019t load the town list. Pick coordinates instead.</span>'; }); };
