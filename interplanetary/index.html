@@ -120,6 +120,17 @@
   .pastebox { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-top:8px; } .pform { margin-bottom:8px; border-color:var(--accent); }
   .controls input:not([type]), .controls input[type=time] { font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:7px; padding:5px 8px; }
   #pCustom { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; color:var(--muted); } [hidden] { display:none !important; }
+  .syncbox { position:relative; font:inherit; color:var(--fg); background:var(--bg); border:2px solid var(--line); border-radius:9px; padding:5px 12px; cursor:pointer; text-align:left; line-height:1.25; opacity:.8; }
+  .syncbox small { display:block; font-size:11.5px; color:var(--muted); }
+  .syncbox.sync { border-color:var(--hi); box-shadow:0 0 0 2px var(--hi), 0 0 14px 2px var(--hi); opacity:1; }
+  .syncbox.clash { border-color:var(--lo); box-shadow:0 0 0 2px var(--lo), 0 0 14px 2px var(--lo); opacity:1; }
+  .syncbox.lean-good { border-color:var(--hi); opacity:1; }
+  .syncbox.lean-bad { border-color:var(--lo); opacity:1; }
+  .syncbox.group { cursor:default; font-weight:600; }
+  .syncbox.sel { outline:2px dashed var(--muted); outline-offset:2px; }
+  .syncx { margin-left:6px; border:0; background:none; color:var(--muted); cursor:pointer; font:inherit; }
+  .syncinfo { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:8px 0; font-size:14px; }
+  .syncinfo ul { margin:4px 0 8px 18px; padding:0; }
   .warn { color:var(--lo); font-size:12.5px; } #profline { margin:4px 2px 10px; }
   button.link { font:inherit; font-size:12.5px; border:0; background:none; color:var(--accent); text-decoration:underline; cursor:pointer; padding:0; }
   #combined { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:14px; }
@@ -176,6 +187,12 @@
   .gpick label { display:inline-flex; align-items:center; gap:6px; color:var(--muted); }
   .gpick input[type=color] { width:34px; height:26px; padding:0; border:1px solid var(--line); border-radius:6px; background:none; cursor:pointer; }
 </style>
+<link rel="stylesheet" href="sun-spectrum.css">
+<style>
+:root.fkcp-picked { --pick: hsl(var(--fkcp-h) var(--fkcp-s) var(--fkcp-l)); }
+:root.fkcp-picked a, :root.fkcp-picked button.link { color: var(--pick) !important; }
+:root.fkcp-picked button:not(.syncbox):not([class*="fkcp"]):not(.link) { border-color: var(--pick) !important; }
+</style>
 </head>
 <body>
 <main>
@@ -203,7 +220,10 @@
     <input type="date" id="date">
     <button id="next" aria-label="Next day">▶</button>
     <button id="today">Today</button>
+    <label>Type a date <input type="text" id="dateGo" size="11" maxlength="10" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off"></label> <button id="dateGoBtn">Go</button> <span id="dateErr" class="warn"></span>
   </div>
+  <div class="controls" id="syncRow" aria-label="Relationship sync"></div>
+  <div id="syncInfo" class="syncinfo" hidden></div>
   <h2 class="sumh">Hour by Hour Häxcast</h2>
   <div id="combined"></div>
   <div id="graphArea">
@@ -251,7 +271,7 @@
     <p>Sleep zone: 22:00–06:00, following the Ayurvedic advice to be asleep by 22. Best and tricky windows ignore these hours.</p>
   </div></details>
   </details>
-  <footer><div class="gcols" id="gcols" style="margin-top:26px"></div><div class="palettes" id="palettes" role="group" aria-label="Colour scheme" style="margin:0 0 14px"></div><a id="ftLink" href="https://folktek.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-family:var(--f-mono)"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" style="fill:var(--ink)"><circle cx="20" cy="20" r="8"/><polygon points="18.19,10.67 20.00,0.50 21.81,10.67"/><polygon points="25.31,12.12 33.79,6.21 27.88,14.69"/><polygon points="29.33,18.19 39.50,20.00 29.33,21.81"/><polygon points="27.88,25.31 33.79,33.79 25.31,27.88"/><polygon points="21.81,29.33 20.00,39.50 18.19,29.33"/><polygon points="14.69,27.88 6.21,33.79 12.12,25.31"/><polygon points="10.67,21.81 0.50,20.00 10.67,18.19"/><polygon points="12.12,14.69 6.21,6.21 14.69,12.12"/></svg>folktek.org</a><a href="https://folktek.org/wobbliness/" target="_blank" rel="noopener" style="display:block;margin-top:8px;color:var(--accent);font-family:var(--f-mono);font-size:.85rem">The Unified Theory of Wobbliness ↗</a><div style="margin-top:8px;font-size:.8rem;color:var(--muted)"><span style="display:inline-block;transform:scaleX(-1);font-size:1rem" aria-label="Copyleft">©</span> Copyleft: open source, free to copy and distribute.</div></footer>
+  <footer><div class="gcols" id="gcols" style="margin-top:26px"></div><div id="colour" style="margin:0 0 14px"></div><a id="ftLink" href="https://folktek.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-family:var(--f-mono)"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" style="fill:var(--ink)"><circle cx="20" cy="20" r="8"/><polygon points="18.19,10.67 20.00,0.50 21.81,10.67"/><polygon points="25.31,12.12 33.79,6.21 27.88,14.69"/><polygon points="29.33,18.19 39.50,20.00 29.33,21.81"/><polygon points="27.88,25.31 33.79,33.79 25.31,27.88"/><polygon points="21.81,29.33 20.00,39.50 18.19,29.33"/><polygon points="14.69,27.88 6.21,33.79 12.12,25.31"/><polygon points="10.67,21.81 0.50,20.00 10.67,18.19"/><polygon points="12.12,14.69 6.21,6.21 14.69,12.12"/></svg>folktek.org</a><a href="https://folktek.org/wobbliness/" target="_blank" rel="noopener" style="display:block;margin-top:8px;color:var(--accent);font-family:var(--f-mono);font-size:.85rem">The Unified Theory of Wobbliness ↗</a><div style="margin-top:8px;font-size:.8rem;color:var(--muted)"><span style="display:inline-block;transform:scaleX(-1);font-size:1rem" aria-label="Copyleft">©</span> Copyleft: open source, free to copy and distribute.</div></footer>
 </main>
 <script>/*
  MIT
@@ -972,20 +992,21 @@ var OR = (function () {
 
     // ---------- combined read: score each minute across systems ----------
     var score = new Float32Array(N), why = [];
+    var scoreBy = { bazi: new Float32Array(N), moon: new Float32Array(N), hd: new Float32Array(N), planetary: new Float32Array(N) };
     for (var q = 0; q < N; q++) why.push([]);
-    function mark(a, b, v, label, plain) {
+    function mark(a, b, v, label, plain, src) {
       var i0 = Math.max(0, Math.round((a - start) / 60000)), i1 = Math.min(N, Math.round((b - start) / 60000));
-      for (var q = i0; q < i1; q++) { score[q] += v; why[q].push({ v: v, l: label, p: plain || label }); }
+      for (var q = i0; q < i1; q++) { score[q] += v; if (src) scoreBy[src][q] += v; why[q].push({ v: v, l: label, p: plain || label }); }
     }
-    out.lanes.bazi.forEach(function (s) { s.rel.forEach(function (r) { mark(s.start, s.end, r.t === 'clash' ? -1 : 1, 'Chinese ' + ANIMAL[s.b] + ' hour ' + (r.t === 'trine' ? 'completes your ' + r.el + ' group of three' : r.t === 'clash' ? 'clashes with your ' + r.a : 'pairs with your ' + r.a), r.t === 'trine' ? 'big energy boost' : r.t === 'clash' ? 'stirred up (not for signing)' : 'smooth with people'); }); });
+    out.lanes.bazi.forEach(function (s) { s.rel.forEach(function (r) { mark(s.start, s.end, r.t === 'clash' ? -1 : 1, 'Chinese ' + ANIMAL[s.b] + ' hour ' + (r.t === 'trine' ? 'completes your ' + r.el + ' group of three' : r.t === 'clash' ? 'clashes with your ' + r.a : 'pairs with your ' + r.a), r.t === 'trine' ? 'big energy boost' : r.t === 'clash' ? 'stirred up (not for signing)' : 'smooth with people', 'bazi'); }); });
     ma.forEach(function (x) {
       var v = { trine: 1, sextile: 1, square: -1, opposite: -1, conjunct: 0 }[x.asp.k];
       var th = TH[x.natal.k] || x.natal.k;
-      if (v) mark(x.start, x.end, v, 'Moon ' + x.asp.k + ' your ' + x.natal.k, (v > 0 ? 'easy mood around ' : 'friction around ') + th);
+      if (v) mark(x.start, x.end, v, 'Moon ' + x.asp.k + ' your ' + x.natal.k, (v > 0 ? 'easy mood around ' : 'friction around ') + th, 'moon');
       else mark(x.start, x.end, 0, 'Moon conjunct your ' + x.natal.k + ' (intense)', 'strong feelings around ' + th);
     });
-    out.lanes.hd.forEach(function (s) { if (s.info.comps.length) mark(s.start, s.end, 1, 'Moon completes Human Design channel ' + s.info.comps.map(function (c) { return c.ch; }).join(', '), 'a temporary extra trait switched on'); });
-    out.lanes.planetary.forEach(function (s) { var pl = CHAL[s.ruler]; var v = (pl === 'Venus' || pl === 'Jupiter') ? 0.5 : (pl === 'Saturn' || pl === 'Mars') ? -0.5 : 0; if (pl === prof.chartRuler) v += 0.5; if (v) mark(s.start, s.end, v, pl + ' hour', pl + ' hour: ' + PH_M[pl]); });
+    out.lanes.hd.forEach(function (s) { if (s.info.comps.length) mark(s.start, s.end, 1, 'Moon completes Human Design channel ' + s.info.comps.map(function (c) { return c.ch; }).join(', '), 'a temporary extra trait switched on', 'hd'); });
+    out.lanes.planetary.forEach(function (s) { var pl = CHAL[s.ruler]; var v = (pl === 'Venus' || pl === 'Jupiter') ? 0.5 : (pl === 'Saturn' || pl === 'Mars') ? -0.5 : 0; if (pl === prof.chartRuler) v += 0.5; if (v) mark(s.start, s.end, v, pl + ' hour', pl + ' hour: ' + PH_M[pl], 'planetary'); });
     function runs(test) {
       var r = [], cur = null;
       for (var q = 0; q < N; q++) {
@@ -993,7 +1014,7 @@ var OR = (function () {
         else if (cur) { r.push(cur); cur = null; }
       }
       if (cur) r.push(cur);
-      return r.filter(function (x) { return x.b - x.a >= 30; }).sort(function (a, b) { return b.sum - a.sum; }).slice(0, 3).sort(function (a, b) { return a.a - b.a; }).map(function (x) {
+      return r.filter(function (x) { return x.b - x.a >= 33; }).sort(function (a, b) { return b.sum - a.sum; }).slice(0, 3).sort(function (a, b) { return a.a - b.a; }).map(function (x) {
         var mid = Math.floor((x.a + x.b) / 2), seen = {}, labels = [], plain = [];
         for (var q = x.a; q <= x.b; q += 10) why[q].forEach(function (w) { if (!seen[w.l] && (test(score[x.a]) ? Math.sign(w.v) === Math.sign(score[mid]) || w.v === 0 : true)) { seen[w.l] = 1; labels.push(w.l); if (plain.indexOf(w.p) < 0) plain.push(w.p); } });
         return { from: hhmm(times[x.a]), to: hhmm(times[Math.min(x.b + 1, N)]), why: labels, plain: plain };
@@ -1007,6 +1028,7 @@ var OR = (function () {
     var sunBits = []; NATAL.forEach(function (n) { ASPECTS.forEach(function (asp) { asp.offs.forEach(function (off) { if (Math.abs(wrap180(sl - n.lon - off)) <= 2) sunBits.push('the Sun ' + asp.k + ' your natal ' + n.k); }); }); });
     if (sunBits.length) para += ' In the background, ' + sunBits.join(' and ') + ' colours the whole week.';
     out.combined = { para: para, good: good, bad: bad };
+    out.scoreBy = scoreBy; out.sleepMin = sleepMin; out.minutes = N;
     return out;
   }
 
@@ -1015,7 +1037,37 @@ var OR = (function () {
     return 'Sun ' + SIGNS[prof.sunSign] + (prof.ascSign !== null ? ', ' + SIGNS[prof.ascSign] + ' rising' : '') + ' · Human Design ' + hd.type + ', ' + hd.authority + ', ' + hd.profile + ' · Chinese sign ' + pillarPlain(prof.pillars[0]);
   }
 
-  return { compute: compute, buildProfile: buildProfile, profileSummary: profileSummary, PLACES: PLACES,
+
+  // ---------- chart match between two people (same every day) ----------
+  // opts: { west: bool, cn: bool } - which sources count. Returns { v, west:{v,items}, cn:{v,items} }
+  function pairMatch(A, B, opts) {
+    opts = opts || {};
+    var west = { v: 0, items: [] }, cn = { v: 0, items: [] };
+    var ORB = { conjunct: 6, sextile: 4, square: 6, trine: 6, opposite: 6 };
+    var VAL = { conjunct: 0, sextile: 1, trine: 1, square: -1, opposite: -1 };
+    var WORD = { conjunct: 'together (intense, can go either way)', sextile: 'an easy opening', trine: 'flows easily', square: 'friction', opposite: 'pull in opposite directions' };
+    function body(P, k) { return P.natal.filter(function (n) { return n.k === k; })[0]; }
+    if (opts.west !== false) ['Sun', 'Moon'].forEach(function (ka) { ['Sun', 'Moon'].forEach(function (kb) {
+      var a = body(A, ka), b = body(B, kb); if (!a || !b) return;
+      ASPECTS.forEach(function (asp) { asp.offs.forEach(function (off) {
+        if (Math.abs(wrap180(a.lon - b.lon - off)) <= ORB[asp.k]) { west.v += VAL[asp.k]; west.items.push({ v: VAL[asp.k], txt: A.name + '’s ' + ka + ' ' + asp.k + ' ' + B.name + '’s ' + kb + ': ' + WORD[asp.k] }); }
+      }); });
+    }); });
+    function pillar(P, p) { return P.pillars.filter(function (q) { return q.p === p; })[0]; }
+    if (opts.cn !== false) ['year', 'day'].forEach(function (p) {
+      var a = pillar(A, p), b = pillar(B, p); if (!a || !b) return;
+      var lab = p === 'year' ? 'year animal' : 'day animal (close relationships)';
+      var who = A.name + '’s ' + lab + ' ' + ANIMAL[a.b] + ' and ' + B.name + '’s ' + ANIMAL[b.b];
+      var v = 0, w = '';
+      if (Math.abs(a.b - b.b) === 6) { v = -1; w = 'clash'; }
+      else if (HARMONY.some(function (h) { return (h[0] === a.b && h[1] === b.b) || (h[1] === a.b && h[0] === b.b); })) { v = 1; w = 'pair (harmony)'; }
+      else if (a.b !== b.b && TRINES.some(function (tr) { return tr.slice(0, 3).indexOf(a.b) >= 0 && tr.slice(0, 3).indexOf(b.b) >= 0; })) { v = 1; w = 'are in the same group of three'; }
+      if (v) { cn.v += v; cn.items.push({ v: v, txt: who + ' ' + w }); }
+    });
+    return { v: west.v + cn.v, west: west, cn: cn };
+  }
+
+  return { compute: compute, pairMatch: pairMatch, buildProfile: buildProfile, profileSummary: profileSummary, PLACES: PLACES,
     hhmmTZ: hhmmTZ, tzOffMin: tzOffMin, localMidnight: localMidnight, SIGNS: SIGNS, CHAL: CHAL, gateLine: gateLine };
 })();
 if (typeof module !== 'undefined') module.exports = OR;
@@ -1164,7 +1216,98 @@ if (typeof module !== 'undefined') module.exports = OR;
     }).join('');
   }
 
-  function render() { $('dayArea').hidden = !prof; if (!prof) return; compute(); draw(); fillText(); index(); hidePop(); }
+
+  // ---------- relationship sync ----------
+  var guests = [], syncSet = {}, syncCache = {}, profCache = {};
+  function profOf(b) { var k = b.id + '|' + JSON.stringify(b); return profCache[k] || (profCache[k] = OR.buildProfile(b)); }
+  // which sources count: layer panel switch AND the chip filter above the event list
+  function srcOn() { return { bazi: vis.bazi && !hidden.BaZi, moon: vis.moon && !hidden.Moon, hd: vis.hd && !hidden.HD, planetary: vis.planetary && !hidden.Hours }; }
+  function dataFor(b, op) {
+    var k = b.id + '|' + JSON.stringify(b) + '|' + $('date').value + '|' + op.orb + '|' + op.baziSolar + '|' + op.sleep + '|' + loc.lat + ',' + loc.lon + ',' + loc.tz;
+    return syncCache[k] || (syncCache = (Object.keys(syncCache).length > 40 ? {} : syncCache), syncCache[k] = OR.compute($('date').value, op, profOf(b), loc));
+  }
+  function sumSrc(d, on) { var N = d.minutes, o = new Float32Array(N); Object.keys(on).forEach(function (k) { if (on[k]) for (var q = 0; q < N; q++) o[q] += d.scoreBy[k][q]; }); return o; }
+  function runsOf(test, sleep, N) {
+    var r = [], a = -1;
+    for (var q = 0; q <= N; q++) { var ok = q < N && !sleep[q] && test(q); if (ok && a < 0) a = q; else if (!ok && a >= 0) { if (q - a >= 33) r.push([a, q]); a = -1; } }
+    return r;
+  }
+  // group of people: the selected person + every ticked person
+  function evalGroup(bs) {
+    var op = { orb: +$('orb').value, baziSolar: $('solar').checked, allAngles: true, sleep: vis.sleep }, on = srcOn();
+    var ms = [{ p: prof, d: data }].concat(bs.map(function (b) { return { p: profOf(b), d: dataFor(b, op) }; }));
+    var N = Math.min.apply(null, ms.map(function (m) { return m.d.minutes; }));
+    ms.forEach(function (m) { m.sum = sumSrc(m.d, on); });
+    var sl = data.sleepMin, TH_ = 1;
+    var good = runsOf(function (q) { return ms.every(function (m) { return m.sum[q] >= TH_; }); }, sl, N);
+    var bad = runsOf(function (q) { return ms.every(function (m) { return m.sum[q] <= -TH_; }); }, sl, N);
+    var pairs = [], total = 0, anyNeg = false;
+    for (var i = 0; i < ms.length; i++) for (var j = i + 1; j < ms.length; j++) {
+      var pm = OR.pairMatch(ms[i].p, ms[j].p, { west: on.moon, cn: on.bazi }); pairs.push({ a: ms[i].p.name, b: ms[j].p.name, pm: pm }); total += pm.v; if (pm.v < 0) anyNeg = true;
+    }
+    var cg = !anyNeg && total > 0, cb = total < 0, tg = good.length > 0, tb = bad.length > 0, st;
+    if (cg && tg) st = 'sync'; else if (cb && tb) st = 'clash';
+    else if ((cg || tg) && !(cb || tb)) st = 'lean-good'; else if ((cb || tb) && !(cg || tg)) st = 'lean-bad'; else st = 'none';
+    var own = ms.map(function (m) { return { name: m.p.name, runs: runsOf(function (q) { return m.sum[q] >= TH_; }, sl, N) }; });
+    return { st: st, pairs: pairs, good: good, bad: bad, own: own, size: ms.length };
+  }
+  var ST_TXT = { sync: 'synced', clash: 'clashing', 'lean-good': 'leans good', 'lean-bad': 'leans tricky', none: 'nothing stands out' };
+  function span(r) { return HM(data.start + r[0] * 60000) + '–' + HM(data.start + r[1] * 60000); }
+  function renderSync() {
+    var row = $('syncRow'); if (!prof) { row.innerHTML = ''; $('syncInfo').hidden = true; return; }
+    var others = people.filter(function (p) { return p.id !== personId; }).concat(guests);
+    Object.keys(syncSet).forEach(function (id) { if (!others.some(function (o) { return o.id === id; })) delete syncSet[id]; });
+    var ticked = others.filter(function (o) { return syncSet[o.id]; });
+    var html = '<b>Sync with</b> ';
+    if (!others.length) html += '<span class="mn">nobody else saved yet</span> ';
+    others.forEach(function (b) {
+      var r = evalGroup([b]), g = b.id.charAt(0) === 'g';
+      html += '<span><button class="syncbox ' + r.st + (syncSet[b.id] ? ' sel' : '') + '" data-id="' + b.id + '" aria-pressed="' + (syncSet[b.id] ? 'true' : 'false') + '">' + (syncSet[b.id] ? '✓ ' : '') + esc(b.name) + (g ? ' <i>(not saved)</i>' : '') + '<small>with ' + esc(prof.name) + ': ' + ST_TXT[r.st] + '</small></button>' + (g ? '<button class="syncx" data-rm="' + b.id + '" title="Remove" aria-label="Remove ' + esc(b.name) + '">×</button>' : '') + '</span>';
+    });
+    var res = null;
+    if (ticked.length) res = evalGroup(ticked);
+    if (ticked.length >= 2) html += '<span class="syncbox group ' + res.st + '" id="syncGroup" role="status">Group of ' + res.size + '<small>' + ST_TXT[res.st] + '</small></span>';
+    html += '<button id="syncNew">+ Someone new (not saved)</button>' + (others.length ? ' <span class="mn">Tick 2 or more to sync them all together.</span>' : '');
+    row.innerHTML = html;
+    showSyncInfo(res);
+  }
+  function showSyncInfo(r) {
+    var box = $('syncInfo'); if (!r) { box.hidden = true; return; }
+    var on = srcOn(), srcs = [on.bazi ? 'Chinese hours' : '', on.moon ? 'Moon' : '', on.hd ? 'Human Design' : '', on.planetary ? 'Planet hours' : ''].filter(Boolean);
+    var names = r.own.map(function (o) { return esc(o.name); }).join(' + ');
+    box.hidden = false;
+    box.innerHTML = '<b>' + names + ': ' + ST_TXT[r.st] + '</b>' +
+      '<p class="mn">Lights up green when every pair fits (none clash) AND everyone has a good stretch in the same hours; red when the charts clash and everyone is tricky together. Counting: ' + (srcs.length ? esc(srcs.join(', ')) : 'nothing (all sources are switched off)') + '. Switch sources in “Show on graph” or the filter chips.</p>' +
+      '<div><b>Chart match</b> (same every day):</div><ul>' + r.pairs.map(function (p) {
+        var it = p.pm.west.items.concat(p.pm.cn.items);
+        return '<li><b>' + esc(p.a) + ' + ' + esc(p.b) + '</b>: ' + (p.pm.v > 0 ? 'fits' : p.pm.v < 0 ? 'clashes' : 'neutral') + (it.length ? '<ul>' + it.map(function (i) { return '<li>' + (i.v > 0 ? 'good: ' : i.v < 0 ? 'tricky: ' : '') + esc(i.txt) + '</li>'; }).join('') + '</ul>' : ' (no Sun/Moon aspects or Chinese animal links)') + '</li>';
+      }).join('') + '</ul>' +
+      '<div><b>Good for everyone in the same hours today:</b> ' + (r.good.length ? r.good.map(span).join(', ') : 'none (33 min or more)') + '</div>' +
+      '<div><b>Tricky for everyone in the same hours today:</b> ' + (r.bad.length ? r.bad.map(span).join(', ') : 'none (33 min or more)') + '</div>' +
+      '<div><b>Each person’s own good stretches</b> (to see who doesn’t overlap):</div><ul>' + r.own.map(function (o) { return '<li>' + esc(o.name) + ': ' + (o.runs.length ? o.runs.map(span).join(', ') : 'none') + '</li>'; }).join('') + '</ul>' +
+      '<p class="mn">Sleep hours are left out when the sleep zone is on.</p>';
+  }
+  $('syncRow').addEventListener('click', function (e) {
+    var rm = e.target.closest('[data-rm]'); if (rm) { var id = rm.getAttribute('data-rm'); guests = guests.filter(function (g) { return g.id !== id; }); delete syncSet[id]; renderSync(); return; }
+    if (e.target.closest('#syncNew')) { openForm(null); guestMode = true; $('pSave').textContent = 'Add to sync (not saved)'; $('pDel').hidden = true; return; }
+    var bx = e.target.closest('button.syncbox'); if (!bx) return;
+    var id2 = bx.getAttribute('data-id'); if (syncSet[id2]) delete syncSet[id2]; else syncSet[id2] = 1; renderSync();
+  });
+
+  // ---------- type a date ----------
+  function goDate() {
+    var raw = $('dateGo').value.trim().replace(/[\/.]/g, '-'), m = /^(\d{4})-?(\d{1,2})-?(\d{1,2})$/.exec(raw);
+    var ok = false, y, mo, d;
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; var t = new Date(Date.UTC(y, mo - 1, d)); ok = y >= 1000 && t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d; }
+    if (!ok) { $('dateErr').textContent = 'Type a real date like 2056-03-14.'; return; }
+    $('dateErr').textContent = '';
+    $('date').value = y + '-' + (mo < 10 ? '0' : '') + mo + '-' + (d < 10 ? '0' : '') + d;
+    render();
+  }
+  $('dateGoBtn').onclick = goDate;
+  $('dateGo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goDate(); } });
+
+  function render() { $('dayArea').hidden = !prof; if (!prof) return; compute(); draw(); fillText(); index(); hidePop(); if ($('dateGo') !== document.activeElement) { $('dateGo').value = $('date').value; $('dateErr').textContent = ''; } renderSync(); }
 
   function tickNow() {
     var n = $('now'); if (!n || !data) return;
@@ -1179,7 +1322,7 @@ if (typeof module !== 'undefined') module.exports = OR;
   $('chipdefs').innerHTML = LAYERS.map(function (l) { return '<li><b>' + LAYER_NAME[l] + ':</b> ' + esc(LAYER_DEF[l]) + '</li>'; }).join('') + '<li><b>Helpful / tricky / intense / neutral:</b> a rough tag for how each item tends to feel. Intense = loud, can go either way.</li>';
   $('chips').addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
-    var l = b.getAttribute('data-l'); hidden[l] = !hidden[l]; b.classList.toggle('on', !hidden[l]); applyFilters();
+    var l = b.getAttribute('data-l'); hidden[l] = !hidden[l]; b.classList.toggle('on', !hidden[l]); applyFilters(); if (prof && data) renderSync();
   });
   $('tones').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -1190,7 +1333,7 @@ if (typeof module !== 'undefined') module.exports = OR;
   $('layerPanel').addEventListener('change', function (e) {
     var k = e.target.getAttribute('data-k'); if (!k) return; vis[k] = e.target.checked;
     try { localStorage.setItem('orakelDay.vis', JSON.stringify(vis)); } catch (er) {}
-    if (k === 'sleep') render(); else draw();
+    if (k === 'sleep') render(); else { draw(); renderSync(); }
   });
 
   // popup: meaning first, details under it (hover on computer, tap on phone)
@@ -1283,8 +1426,9 @@ if (typeof module !== 'undefined') module.exports = OR;
 
   // person form
   var editing = null;
+  var guestMode = false;
   function openForm(b) {
-    editing = b || null;
+    editing = b || null; guestMode = false; $('pSave').textContent = 'Save & use';
     $('pform').hidden = false;
     $('pName').value = b ? b.name : '';
     $('pDate').value = b ? b.date : '';
@@ -1306,7 +1450,7 @@ if (typeof module !== 'undefined') module.exports = OR;
       Array.prototype.forEach.call(box.querySelectorAll('button'), function (bt) { bt.onclick = function () { var c = out[+bt.dataset.i]; townPick = { name: c[0] + ', ' + regionName(c[1]), lat: c[3], lon: c[4], tz: C.tz[c[5]] }; $('pTown').value = townPick.name; box.hidden = true; }; });
     }).catch(function () { box.hidden = false; box.innerHTML = '<span style="display:block;padding:6px 10px">Couldn\u2019t load the town list. Pick coordinates instead.</span>'; }); };
   ['pListR','pCoordR'].forEach(function (id) { $(id).onchange = function () { var c = $('pCoordR').checked; $('pCustom').hidden = !c; $('pPlace').hidden = c; }; });
-  $('pCancel').onclick = function () { if (!prof) return; $('pform').hidden = true; personOpts(); };
+  $('pCancel').onclick = function () { guestMode = false; $('pSave').textContent = 'Save & use'; if (!prof) return; $('pform').hidden = true; personOpts(); };
   $('pSave').onclick = function () {
     var name = $('pName').value.trim(), date = $('pDate').value, noTime = $('pNoTime').checked, time = $('pTime').value, pid = $('pCoordR').checked ? 'custom' : 'town';
     if (!name || !date) { $('pErr').textContent = 'Name and birth date are needed.'; return; }
@@ -1314,6 +1458,7 @@ if (typeof module !== 'undefined') module.exports = OR;
     var pl;
     if (pid === 'custom') { var la = num($('pLat').value), lo = num($('pLon').value); if (la === null || lo === null || Math.abs(la) > 66 || Math.abs(lo) > 180) { $('pErr').textContent = 'Latitude (−66 to 66) and longitude (−180 to 180) as decimals, e.g. 57.47 and 13.25.'; return; } pl = { lat: la, lon: lo, tz: $('pTz').value, name: la.toFixed(2) + ', ' + lo.toFixed(2) }; }
     else { if (!townPick) { $('pErr').textContent = 'Start typing your birthplace and pick it from the list (or choose coordinates).'; return; } pl = { lat: townPick.lat, lon: townPick.lon, tz: townPick.tz, name: townPick.name }; }
+    if (guestMode) { var g = { id: 'g' + Date.now(), name: name, date: date, time: noTime ? '' : time, timeKnown: !noTime, lat: pl.lat, lon: pl.lon, tz: pl.tz, placeId: pid, placeName: pl.name }; guests.push(g); guestMode = false; $('pSave').textContent = 'Save & use'; $('pform').hidden = true; syncSet[g.id] = 1; render(); return; }
     var b = { id: editing ? editing.id : 'p' + Date.now(), name: name, date: date, time: noTime ? '' : time, timeKnown: !noTime, lat: pl.lat, lon: pl.lon, tz: pl.tz, placeId: pid, placeName: pl.name };
     if (editing) people = people.map(function (p) { return p.id === b.id ? b : p; }); else people.push(b);
     store.set('people', people);
@@ -1361,19 +1506,15 @@ if (typeof module !== 'undefined') module.exports = OR;
   setInterval(tickNow, 60000);
 })();
 </script>
-<script>/* ===== Colour schemes ===== */
+<script src="sun-spectrum.js"></script>
+<script>/* ===== Sun Spectrum: colour of buttons and links ===== */
 (function(){
-  const PAL=[["orig","Original",["#3B2F8F","#A0308F","#E8A800"]],["fire","Fire",["#c2304f","#ff7aa3","#f7ecef"]],["earth","Earth",["#2f6b45","#9fcf8a","#ecefe6"]],["air","Air",["#6a8fc4","#3b6fd1","#eef3f7"]],["water","Water",["#1f7a8c","#4fc3d4","#e6f0f0"]],["ether","Ether",["#7d5fc4","#b98cff","#f0edf6"]]];
-  const box=document.getElementById("palettes");if(!box)return;
-  const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
-  const apply=()=>{const p=get("orakel-pal","orig"),m=get("orakel-mode","auto"),dk=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches),r=document.documentElement;
-    if(p==="orig"){if(m==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",m)}else r.setAttribute("data-theme",p+"-"+(dk?"dark":"light"));draw()};
-  const draw=()=>{const p=get("orakel-pal","orig"),m=get("orakel-mode","auto");
-    box.innerHTML=PAL.map(([id,nm,c])=>`<button type="button" data-pal="${id}" aria-pressed="${id===p}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join("")}</span>${nm}</button>`).join("")+`<span class="modes">${["auto","light","dark"].map(x=>`<button type="button" data-mode="${x}" aria-pressed="${x===m}">${x[0].toUpperCase()+x.slice(1)}</button>`).join("")}</span>`;
-    box.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("orakel-pal",b.dataset.pal)}catch(e){}apply()});
-    box.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("orakel-mode",b.dataset.mode)}catch(e){}apply()})};
-  draw();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",apply)}catch(e){}
-})();</script>
+  var el = document.getElementById("colour"); if (!el || !window.FolktekColourPicker) return;
+  var KEY = "orakelDay.accent", saved = null;
+  try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); if (FolktekColourPicker.valid(v)) saved = v; } catch (e) {}
+  FolktekColourPicker.create(el, { value: saved, onChange: function (c) { try { if (c) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY); } catch (e) {} } });
+})();
+</script>
 <script>/* ===== Graph colours (preset / custom) ===== */
 (function(){
   var KEYS=[["hi","Helpful"],["lo","Tricky"],["wave","Intense"],["accent","Boost"],["hi2","Cool"],["gold","Warm"]];
